@@ -1,0 +1,103 @@
+import SunFamily19
+
+/-! # All cases at the anchor site 1 for length 19 -/
+namespace SunAdjust19
+open SunAdjust
+set_option maxHeartbeats 36000000
+set_option maxRecDepth 14000
+set_option Elab.async false
+private def x1L := (start family19.fields).map (refineCell 2 4 false)
+
+private def t1L : Tree := (.test 3 2 .keep (.test 3 3 .keep (.test 3 4 (.test 5 1 .keep (.test 5 2 .keep (.test 7 1 (.test 11 1 .keep (.test 11 2 .keep (.move ⟨11,1,5,60,74⟩ 8))) (.test 7 2 (.test 11 1 .keep (.move ⟨7,1,5,60,74⟩ 8)) (.move ⟨5,3,6,60,76⟩ 4))))) (.test 3 5 (.test 5 1 .keep (.test 5 2 .keep (.test 7 1 (.test 11 1 .keep (.test 11 2 .keep (.move ⟨11,1,5,60,74⟩ 8))) (.test 7 2 (.test 11 1 .keep (.move ⟨7,1,5,60,74⟩ 8)) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 5 1 .keep (.test 5 2 .keep (.test 7 1 (.test 11 1 .keep (.move ⟨9,1,5,60,74⟩ 8)) (.test 7 2 (.test 11 1 .keep (.move ⟨7,1,5,60,74⟩ 8)) (.move ⟨3,1,5,60,74⟩ 6)))))))))
+
+private theorem h1L : Pass 1 x1L :=
+  ⟨t1L, by decide +kernel⟩
+private def x1R := (start family19.fields).map (refineCell 2 4 true)
+private def x1RL := x1R.map (refineCell 2 5 false)
+
+private def t1RL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.test 11 1 (.test 13 1 .keep (.move ⟨7,3,6,60,76⟩ 6)) (.test 11 2 (.test 13 1 .keep (.move ⟨7,1,5,60,74⟩ 8)) (.move ⟨11,1,5,60,74⟩ 8))))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨5,3,6,60,76⟩ 4))) (.test 7 1 (.test 11 1 (.test 13 1 .keep (.test 17 1 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 11 2 (.test 13 1 .keep (.move ⟨4,1,5,60,74⟩ 8)) (.move ⟨2,1,6,60,76⟩ 5))) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 5) (.move ⟨5,2,6,60,76⟩ 6))))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨3,2,6,60,76⟩ 4))) (.test 5 2 (.test 7 1 .keep (.move ⟨1,1,7,75,82⟩ 1)) (.move ⟨8,3,6,60,76⟩ 5))) (.test 3 4 (.test 5 1 (.test 7 1 (.test 11 1 (.test 13 1 (.test 17 1 .keep (.move ⟨2,1,6,60,76⟩ 4)) (.move ⟨2,1,6,60,76⟩ 6)) (.test 11 2 (.test 13 1 (.test 17 1 .keep (.move ⟨2,1,6,60,76⟩ 5)) (.move ⟨2,1,6,60,76⟩ 6)) (.move ⟨2,1,6,60,76⟩ 5))) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨1,1,7,75,82⟩ 1)) (.move ⟨2,1,6,60,76⟩ 5))) (.test 3 5 (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨3,2,6,60,76⟩ 4) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨1,1,7,75,82⟩ 1)) (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨3,2,6,60,76⟩ 4) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨1,1,7,75,82⟩ 1)) (.move ⟨2,1,6,60,76⟩ 5)))))))
+
+private theorem h1RL : Pass 1 x1RL :=
+  ⟨t1RL, by decide +kernel⟩
+private def x1RR := x1R.map (refineCell 2 5 true)
+private def x1RRL := x1RR.map (refineCell 2 6 false)
+
+private def t1RRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.test 11 1 (.test 13 1 .keep (.move ⟨2,1,6,60,76⟩ 6)) (.move ⟨2,1,6,60,76⟩ 5)))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.test 7 1 (.test 11 1 (.test 13 1 .keep (.move ⟨2,1,6,60,76⟩ 4)) (.move ⟨2,1,6,60,76⟩ 5)) (.move ⟨2,1,6,60,76⟩ 6)))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.test 11 2 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨11,1,5,60,74⟩ 8))) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨3,2,6,60,76⟩ 4))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨5,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 5 (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨6,1,5,60,74⟩ 8))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨5,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨6,1,5,60,74⟩ 8))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨5,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 7)))))))
+
+private theorem h1RRL : Pass 1 x1RRL :=
+  ⟨t1RRL, by decide +kernel⟩
+private def x1RRR := x1RR.map (refineCell 2 6 true)
+private def x1RRRL := x1RRR.map (refineCell 2 7 false)
+
+private def t1RRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.test 11 1 (.test 13 1 .keep (.move ⟨2,1,6,60,76⟩ 6)) (.move ⟨2,1,6,60,76⟩ 5)))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.test 7 1 (.test 11 1 (.test 13 1 .keep (.move ⟨2,1,6,60,76⟩ 4)) (.move ⟨2,1,6,60,76⟩ 5)) (.move ⟨2,1,6,60,76⟩ 6)))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨4,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 6))) (.test 3 5 (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 6))) (.test 5 1 (.test 7 1 (.test 11 1 (.move ⟨2,1,6,60,76⟩ 5) (.move ⟨3,1,5,60,74⟩ 8)) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.move ⟨8,3,6,60,76⟩ 6)))))))
+
+private theorem h1RRRL : Pass 1 x1RRRL :=
+  ⟨t1RRRL, by decide +kernel⟩
+private def x1RRRR := x1RRR.map (refineCell 2 7 true)
+private def x1RRRRL := x1RRRR.map (refineCell 2 8 false)
+
+private def t1RRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨16,1,5,60,74⟩ 9)))))))))
+
+private theorem h1RRRRL : Pass 1 x1RRRRL :=
+  ⟨t1RRRRL, by decide +kernel⟩
+private def x1RRRRR := x1RRRR.map (refineCell 2 8 true)
+private def x1RRRRRL := x1RRRRR.map (refineCell 2 9 false)
+
+private def t1RRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨32,1,5,60,74⟩ 9)))))))))
+
+private theorem h1RRRRRL : Pass 1 x1RRRRRL :=
+  ⟨t1RRRRRL, by decide +kernel⟩
+private def x1RRRRRR := x1RRRRR.map (refineCell 2 9 true)
+private def x1RRRRRRL := x1RRRRRR.map (refineCell 2 10 false)
+
+private def t1RRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨64,3,5,60,74⟩ 9)))))))))
+
+private theorem h1RRRRRRL : Pass 1 x1RRRRRRL :=
+  ⟨t1RRRRRRL, by decide +kernel⟩
+private def x1RRRRRRR := x1RRRRRR.map (refineCell 2 10 true)
+private def x1RRRRRRRL := x1RRRRRRR.map (refineCell 2 11 false)
+
+private def t1RRRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRL : Pass 1 x1RRRRRRRL :=
+  ⟨t1RRRRRRRL, by decide +kernel⟩
+private def x1RRRRRRRR := x1RRRRRRR.map (refineCell 2 11 true)
+private def x1RRRRRRRRL := x1RRRRRRRR.map (refineCell 2 12 false)
+
+private def t1RRRRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRRL : Pass 1 x1RRRRRRRRL :=
+  ⟨t1RRRRRRRRL, by decide +kernel⟩
+private def x1RRRRRRRRR := x1RRRRRRRR.map (refineCell 2 12 true)
+private def x1RRRRRRRRRL := x1RRRRRRRRR.map (refineCell 2 13 false)
+
+private def t1RRRRRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRRRL : Pass 1 x1RRRRRRRRRL :=
+  ⟨t1RRRRRRRRRL, by decide +kernel⟩
+private def x1RRRRRRRRRR := x1RRRRRRRRR.map (refineCell 2 13 true)
+private def x1RRRRRRRRRRL := x1RRRRRRRRRR.map (refineCell 2 14 false)
+
+private def t1RRRRRRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRRRRL : Pass 1 x1RRRRRRRRRRL :=
+  ⟨t1RRRRRRRRRRL, by decide +kernel⟩
+private def x1RRRRRRRRRRR := x1RRRRRRRRRR.map (refineCell 2 14 true)
+private def x1RRRRRRRRRRRL := x1RRRRRRRRRRR.map (refineCell 2 15 false)
+
+private def t1RRRRRRRRRRRL : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRRRRRL : Pass 1 x1RRRRRRRRRRRL :=
+  ⟨t1RRRRRRRRRRRL, by decide +kernel⟩
+private def x1RRRRRRRRRRRR := x1RRRRRRRRRRR.map (refineCell 2 15 true)
+
+private def t1RRRRRRRRRRRR : Tree := (.test 3 2 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨8,3,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 4))) (.move ⟨8,3,6,60,76⟩ 7))) (.test 3 3 (.test 5 1 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.test 5 2 (.test 7 1 .keep (.test 7 2 .keep (.move ⟨2,1,6,60,76⟩ 5))) (.move ⟨2,1,6,60,76⟩ 6))) (.test 3 4 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨8,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨7,1,5,60,74⟩ 8) (.move ⟨3,1,5,60,74⟩ 6))))) (.test 3 5 (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.move ⟨9,1,5,60,74⟩ 8))))) (.test 5 1 (.test 7 1 (.move ⟨8,3,6,60,76⟩ 6) (.test 7 2 (.move ⟨7,3,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 5 2 (.test 7 1 (.move ⟨5,2,6,60,76⟩ 6) (.test 7 2 (.move ⟨5,2,6,60,76⟩ 6) (.move ⟨4,1,5,60,74⟩ 7))) (.test 7 1 (.move ⟨6,1,5,60,74⟩ 8) (.test 7 2 (.move ⟨6,1,5,60,74⟩ 8) (.test 11 1 (.move ⟨48,1,4,75,63⟩ 7) (.move ⟨192,1,3,50,60⟩ 9))))))))))
+
+private theorem h1RRRRRRRRRRRR : Pass 1 x1RRRRRRRRRRRR :=
+  ⟨t1RRRRRRRRRRRR, by decide +kernel⟩
+
+theorem checked19_1 : Covered 19 family19 1 2 :=
+  sole (branch 2 4 h1L (branch 2 5 h1RL (branch 2 6 h1RRL (branch 2 7 h1RRRL (branch 2 8 h1RRRRL (branch 2 9 h1RRRRRL (branch 2 10 h1RRRRRRL (branch 2 11 h1RRRRRRRL (branch 2 12 h1RRRRRRRRL (branch 2 13 h1RRRRRRRRRL (branch 2 14 h1RRRRRRRRRRL (branch 2 15 h1RRRRRRRRRRRL h1RRRRRRRRRRRR))))))))))))
+
+end SunAdjust19
+#print axioms SunAdjust19.checked19_1

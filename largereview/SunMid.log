@@ -1,0 +1,1 @@
+'SunMid.exact_mid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'SunLong.Scale.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.layout_cost' depends on axioms: [propext, Quot.sound]

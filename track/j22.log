@@ -1,0 +1,6 @@
+2026-12-29T15:00:35Z start SunTwentyTwo
+sec=15.43 rss=2158568
+'SunTwentyTwo.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTwentyTwo.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTwentyTwo.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T15:00:51Z PASS SunTwentyTwo

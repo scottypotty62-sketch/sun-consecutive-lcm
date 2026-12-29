@@ -1,0 +1,11 @@
+Channel counts Counter({17: 1277, 9: 1265, 3: 1255, 15: 1239, 0: 1239, 14: 1235, 11: 1232, 5: 1230, 6: 1225, 8: 1222, 2: 1221, 4: 1221, 7: 1218, 1: 1217, 10: 1212, 13: 1205, 12: 1203, 16: 1186}) gaps [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+checked grids 100 37.82 CPU seconds
+checked grids 200 43.06 CPU seconds
+checked grids 300 53.18 CPU seconds
+checked grids 400 59.48 CPU seconds
+checked grids 500 82.18 CPU seconds
+checked grids 600 103.57 CPU seconds
+checked grids 700 111.28 CPU seconds
+checked grids 800 118.42 CPU seconds
+Pruned GB 18.164 worst MB,H,c,q,P,R,n [(167, 764, 191, 18, 180, 31, 504), (136, 722, 174, 18, 120, 42, 484), (136, 972, 96, 90, 60, 53, 673), (133, 972, 94, 90, 60, 53, 672), (133, 769, 150, 36, 360, 157, 600), (132, 760, 152, 18, 120, 17, 472), (130, 781, 142, 54, 120, 17, 268), (129, 972, 91, 90, 60, 53, 674), (128, 781, 140, 54, 120, 41, 269)]
+PASS 814 grids 3304 slices 22102 low tuples

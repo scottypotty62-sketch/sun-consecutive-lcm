@@ -1,0 +1,2 @@
+'SunCycle.checked' depends on axioms: [propext, Quot.sound]
+'SunCycle.close' depends on axioms: [propext]

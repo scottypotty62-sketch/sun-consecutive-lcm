@@ -1,0 +1,4 @@
+'SunAdjust18.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust18.price18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust18.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust18.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

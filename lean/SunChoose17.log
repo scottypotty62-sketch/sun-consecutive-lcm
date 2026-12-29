@@ -1,0 +1,4 @@
+'SunAdjust17.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust17.mask_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust17.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust17.relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]

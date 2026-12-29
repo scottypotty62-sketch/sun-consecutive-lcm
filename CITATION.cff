@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+title: "The exact range of sums in Sun’s consecutive-product LCM problem"
+version: "1.0.0"
+authors:
+  - family-names: Patterson
+    given-names: S.
+message: "Please cite S. Patterson and the version used. See LICENSE.md for component-specific terms."
+keywords:
+  - number theory
+  - least common multiple
+  - Lean 4
+  - formal verification

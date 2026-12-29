@@ -1,0 +1,14 @@
+Tue Dec 29 12:55:37 UTC 2026
+G(32)=182547200669950556504064000000    L=256 U=2658 Dmax=47
+Full quadruples 6640570350 initial triples missed 477540
+Remaining quadruples by j budget [13065184, 166, 0] last witness (2119, 2643, 0, 42)
+elapsed seconds 26.11
+G(23)=40548366802944000    L=128 U=1660 Dmax=30
+Full quadruples 1125692631 initial triples missed 4738218
+Remaining quadruples by j budget [74749094, 648785, 12274, 340, 6, 0] last witness (1048, 1658, 10, 20)
+elapsed seconds 8.11
+
+real	0m34.342s
+user	0m34.087s
+sys	0m0.164s
+Tue Dec 29 12:56:12 UTC 2026

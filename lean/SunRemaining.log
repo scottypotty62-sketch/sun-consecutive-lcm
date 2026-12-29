@@ -1,0 +1,3 @@
+'SunRemaining.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRemaining.from_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRemaining.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

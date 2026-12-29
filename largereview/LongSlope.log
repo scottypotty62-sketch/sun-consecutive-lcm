@@ -1,0 +1,2 @@
+'SunLong.Scale.start_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.star_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

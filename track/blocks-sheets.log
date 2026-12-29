@@ -1,0 +1,96 @@
+2026-12-29T14:21:51Z start SunKeep
+sec=18.69 rss=2094084
+'SunTail.finish_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.batch_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:22:11Z PASS SunKeep
+2026-12-29T14:22:11Z start SunKeepMid
+sec=17.58 rss=2095340
+'SunMid.blocks_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:22:29Z PASS SunKeepMid
+2026-12-29T14:22:29Z start SunGroup50_69
+sec=8.74 rss=2347256
+'SunTail.blocks50_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact50_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:22:38Z PASS SunGroup50_69
+2026-12-29T14:22:38Z start SunGroup70_89
+sec=26.70 rss=2467492
+'SunTail.blocks70_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact70_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:23:05Z PASS SunGroup70_89
+2026-12-29T14:23:05Z start SunGroup90_109
+sec=40.46 rss=2587168
+'SunTail.blocks90_109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact90_109' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:23:45Z PASS SunGroup90_109
+2026-12-29T14:23:45Z start SunGroup110_129
+sec=39.53 rss=2697564
+'SunTail.blocks110_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact110_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:24:25Z PASS SunGroup110_129
+2026-12-29T14:24:25Z start SunGroup130_149
+sec=66.19 rss=2833424
+'SunTail.blocks130_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact130_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:25:32Z PASS SunGroup130_149
+2026-12-29T14:25:32Z start SunGroup150_169
+sec=37.32 rss=2953184
+'SunTail.blocks150_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact150_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:26:09Z PASS SunGroup150_169
+2026-12-29T14:26:09Z start SunGroup170_189
+sec=45.12 rss=3008424
+'SunTail.blocks170_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact170_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:26:56Z PASS SunGroup170_189
+2026-12-29T14:26:56Z start SunGroup190_209
+sec=110.95 rss=3181688
+'SunTail.blocks190_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact190_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:28:48Z PASS SunGroup190_209
+2026-12-29T14:28:48Z start SunGroup210_229
+sec=83.21 rss=3307272
+'SunTail.blocks210_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact210_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:30:11Z PASS SunGroup210_229
+2026-12-29T14:30:11Z start SunGroup230_249
+sec=99.83 rss=3416620
+'SunTail.blocks230_249' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact230_249' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:31:52Z PASS SunGroup230_249
+2026-12-29T14:31:52Z start SunGroup250_269
+sec=176.14 rss=3464628
+'SunTail.blocks250_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact250_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:34:49Z PASS SunGroup250_269
+2026-12-29T14:34:49Z start SunGroup270_289
+sec=135.10 rss=3672780
+'SunTail.blocks270_289' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact270_289' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:37:05Z PASS SunGroup270_289
+2026-12-29T14:37:05Z start SunGroup290_300
+sec=96.91 rss=2990940
+'SunTail.blocks290_300' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.exact290_300' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:38:42Z PASS SunGroup290_300
+2026-12-29T14:38:42Z start SunFinite
+sec=32.58 rss=2053872
+'SunFinite.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFinite.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:39:15Z PASS SunFinite
+2026-12-29T14:39:15Z start SunFifty
+sec=12.83 rss=2055504
+'SunFifty.exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFifty.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFifty.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:39:29Z PASS SunFifty
+2026-12-29T14:39:29Z start SunProgress
+sec=24.29 rss=2080292
+'SunProgress.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunProgress.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunProgress.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:39:54Z PASS SunProgress
+2026-12-29T14:39:54Z start SunKeepFifty
+sec=18.93 rss=2056552
+'SunKeep.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunKeep.h4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:40:15Z PASS SunKeepFifty

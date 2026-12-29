@@ -1,0 +1,4 @@
+'SunCanonical.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCanonical.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCanonical.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCanonical.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

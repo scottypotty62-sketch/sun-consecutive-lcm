@@ -1,0 +1,6 @@
+Prime count bound verified for 4096 through 16383.
+Minimum at most 2^k - 2 for 3 through 63.
+Dyadic block 4096 through 8191 length 54 U bits 1390
+Dyadic block 8192 through 16383 length 58 U bits 1607
+Dyadic block 16384 through 32767 length 62 U bits 1841
+Product identity and endpoint estimates verified.

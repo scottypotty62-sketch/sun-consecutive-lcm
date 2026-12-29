@@ -1,0 +1,3 @@
+'SunEleven.exact_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunEleven.original_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Status 0 Time 198 RSS 2481088

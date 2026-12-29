@@ -1,0 +1,7 @@
+
+real	0m40.135s
+user	0m44.035s
+sys	0m12.079s
+'SunTen.exact_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTen.original_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+return 0 time 40.14855700000044 max.rss 3435160

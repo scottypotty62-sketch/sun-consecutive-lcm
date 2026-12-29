@@ -1,0 +1,6 @@
+2026-12-29T15:12:37Z start SunAfter13
+sec=67.42 rss=2192180
+'SunAfter13.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAfter13.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAfter13.using_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T15:13:45Z PASS SunAfter13

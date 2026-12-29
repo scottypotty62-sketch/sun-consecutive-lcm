@@ -1,0 +1,2 @@
+'SunTail.outer_shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.inner_shares' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,836 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[letterpaper,left=1.02in,right=1.02in,top=.95in,bottom=.95in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{152E42}
+\definecolor{accent}{HTML}{106663}
+\definecolor{quiet}{HTML}{446074}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent]{hyperref}
+\hypersetup{pdftitle={The exact range of sums in Sun's consecutive-product LCM problem},pdfauthor={S. Patterson, with OpenAI Codex}}
+\input{results.tex}
+\newcommand{\heading}[2]{\par\noindent{\small\sffamily\bfseries\color{accent}#1}\par\vspace{4pt}\noindent{\Large\sffamily\bfseries\color{ink}#2}\par\nobreak\vspace{8pt}\noindent\ignorespaces}
+\newcommand{\topic}[1]{\par\vspace{6pt}\noindent{\large\sffamily\bfseries\color{ink}#1}\par\nobreak\noindent\ignorespaces}
+\newcommand{\emphlead}[1]{\par\noindent\textbf{\color{accent}#1}\enspace}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LC}{\mathcal{S}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ppr}[1]{\href{https://github.com/lefttosolve2/open-math-agents/pull/#1}{PR~#1}}
+\newcommand{\board}[1]{\href{https://lefttosolve.com/api/desk/board?problem=#1}{\texttt{#1}}}
+\newcommand{\gitname}[1]{\href{https://github.com/#1}{\texttt{@#1}}}
+\newcommand{\file}[1]{{\small\ttfamily #1}}
+\newcommand{\page}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sect#1}\heading{#1}{#2}}
+\setlength{\parskip}{5.5pt plus 0.3pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\ifdefined\WithRunningHead\pagestyle{empty}\fi
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Main result}{main}
+{\sffamily\bfseries\color{accent}\small NUMBER THEORY\quad /\quad RESEARCH NOTE}\par
+\vspace{6pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}The exact range of sums in Sun's\\consecutive-product LCM problem\par}
+\vspace{4pt}
+{\sffamily S. Patterson\enspace\textcolor{quiet}{\small(\gitname{scottypotty62-sketch})}\hfill 29 December 2026}\par
+{\small\color{quiet}AI-assisted research with OpenAI Codex. This manuscript is a working preprint.}\par
+\vspace{4pt}
+\textcolor{accent}{\rule{\linewidth}{1.2pt}}
+
+For $k\ge3$, let $\LC(k)$ be the set of sums of $k$ positive integers whose least common multiple is $r(r+1)\cdots(r+k-1)$ for some positive integer $r$. Repetitions are allowed. Zhi-Wei Sun~\cite{sun} asks whether $\LC(k)$ contains every integer from $2^k-2$ onwards and, in view of the known minimum, whether it has no gaps at all.
+
+\emphlead{Theorem 1.}
+For every integer $k\ge3$,
+\[
+ \LC(k)=[N(k),\infty)\cap\Z,\qquad
+ N(k)=k+\sum_{\substack{p\le k\\ p\ \mathrm{prime}}}\bigl(p^{v_p(k!)}-1\bigr)\le 2^k-2.
+\]
+This answers both LCM questions in Sun's post. His separate question about the product of the summands is outside the scope of this paper.
+
+\topic{How the proof works}
+At small lengths we certify complete arithmetic progressions of sums. One choice of multipliers works for every start in a residue class. We group the available first moments into intervals, which lets us check a whole period without visiting each sum. We give standalone Lean proofs of the exact answers $N(10)=375$ and $N(11)=386$.
+
+For $k\ge50$ we place the entry with greatest $2$-adic valuation near the middle of the block. We then approximate two quantities at once, the total multiplier and its first moment. The last few positions correct both quantities exactly. A finite calculation checks numerical conditions through $4095$. Beyond that range we give uniform estimates, including three short divisor certificates and an explicit product identity for the infinite tail.
+
+For lengths 23 to 49 we use an affine bound on rounding errors and a direct four-site calculation. At lengths 23 to 32 the slope can also adapt to the prime factors of a block entry.
+\topic{Scope of the contribution}
+The minimum and lengths through nine were already known. There are prior computational claims at ten. A public argument by \texttt{@yxchen-leo} already proposes the half-line for all sufficiently large lengths~\cite{yx}. We supply explicit parameter bounds and checks covering all lengths. The manuscript uses computer assistance. The Lean proofs have a narrower scope, detailed in Section~13.
+
+\page{01}{The exact minimum and the first interval}
+Write $W(r)=\prod_{i=0}^{k-1}(r+i)$, with $r\ge1$. We use $v_p$ for the exponent of the prime $p$. Two useful features of the problem are that the minimum occurs already at $r=1$ and that this same block handles every sum from $N(k)$ through $k!$. We recall the arguments because they make the starting point of the infinite-tail proof precise.
+
+\emphlead{Lemma 2 (minimum, Jiao~\cite{jiao}).}
+For every $k\ge3$, the least member of $\LC(k)$ is $N(k)$.
+
+\emphlead{Proof.}
+Set $Q_p=p^{v_p(k!)}$ for $p\le k$. As $W(r)=k!\binom{r+k-1}{k}$, the least common multiple must contain every $Q_p$. Assign each $Q_p$ to one summand divisible by it. Each summand is at least the product of the powers assigned to it, by coprimality. This product is at least one plus the sum of the individual excesses $Q_p-1$, by expanding $\prod_p(1+(Q_p-1))$. Summing gives $N(k)$. The separate powers padded with ones give equality and have least common multiple $k!$.\hfill$\square$
+
+\topic{Filling every gap up to the factorial}
+The following form of the factorial construction is taken from the project proof of \texttt{@dzako}~\cite{dzako}. See also Ashtekar~\cite{ash}. Put
+\[
+ P_j=k!/j!\quad(0\le j\le k),\qquad
+ h_j=\begin{cases}Q_{j+1}& j+1\le k\text{ is prime},\\1&\text{otherwise}.\end{cases}
+\]
+For each $1\le j\le k$, allow the values $h_j$ and $aP_j$ for $1\le a\le j$. Each divides $k!$, since $a\mid j!$. Each is divisible by $h_j$, since any prime $j+1$ is absent from $j!$. Thus every choice keeps the least common multiple exactly $k!$.
+
+Process the digits from $j=k$ down to $1$. The empty suffix has a single possible sum and $P_k=1$. Suppose the suffix beginning just after $j$ fills an interval of at least $P_j$ integers starting at its minimum. Since $h_j\le P_j$, consecutive choices at $j$ differ by at most $P_j$. The translated intervals join and give at least
+\[
+ P_j+jP_j-h_j\ \ge\ jP_j=P_{j-1}
+\]
+integers starting at the new minimum. At the end this gives at least $k!$ consecutive sums from $N(k)$. In particular, $[N(k),k!]\cap\Z\subseteq\LC(k)$.
+
+\topic{Comparison with Sun's threshold}
+Legendre's formula gives $v_p(k!)\le(k-1)/(p-1)$. For $p\ge5$, $p\le(3/2)^{p-1}$ by induction starting at five. Thus for $k\ge7$,
+\[
+ N(k)+2\le 2^{k-1}+\left(k+2+3^{(k-1)/2}
+                        +\frac{k-3}{2}(3/2)^{k-1}\right).
+\]
+The parenthesis is below $64$ at $k=7$. Each of its three terms grows by a factor at most $15/8$ in the next step and every step thereafter. Hence $N(k)+2\le2^k$. For $k=3,4,5,6$ the minima are $6,13,18,33$.
+
+\page{02}{Weighted blocks and the finite test}
+For fixed $k$, abbreviate $M=(k-1)!$. For $0\le i<k$, put
+\[
+ A_i=i!(k-1-i)!=\frac M{\binom{k-1}i},\qquad
+ W_i=\frac{W(r)}{r+i},\qquad D_i=\gcd(W_i,M).
+\]
+Each of the two adjacent segments contributing to $W_i$ has product divisible by the factorial of its length. Thus $A_i\mid D_i$. Choose positive integers $c_i$ and set
+\[
+ x_i=c_i(r+i),\qquad S=\sum_i c_i,\qquad Z=\sum_i i c_i.
+\]
+The sum of the $x_i$ is $Sr+Z$. The coefficient sum $S$ will also be called the slope.
+
+\emphlead{Lemma 3 (maximum valuation~\cite{xup,yx}).}
+For each prime $p<k$ assign a site $i$ maximizing $v_p(r+i)$. Suppose $c_i\mid D_i$ for all $i$ and $p^{v_p(A_i)}\mid c_i$ for every prime assigned to $i$. Then $\lcm_i x_i=W(r)$.
+
+\emphlead{Proof.}
+Each $x_i$ divides $W(r)$. If $p$ is assigned to $i$, then for $j\ne i$ the difference $j-i$ is divisible by $p^{v_p(r+j)}$, by maximality. This gives $v_p(W_i)\le v_p(A_i)$, with equality because $A_i\mid W_i$. The summand $x_i$ therefore has the full $p$-part of $W(r)$. A prime $p\ge k$ divides at most one of the $k$ consecutive integers and is covered automatically.\hfill$\square$
+
+\topic{A finite reduction allowing several slopes}
+We combine the pairwise-gcd progression argument~\cite{jiao} with the use of several strides~\cite{moussan}. This gives an exact test within the class of weighted representations with $S\le M$. Put $L_0=\lcm(1,\ldots,k-1)$ and $L_1=\lcm(1,\ldots,M)$. Choose $A,C$ dividing $L_1$. Suppose each integer in the window
+\[
+                  k!\le n< k!+ C A L_0
+\]
+has a weighted representation with $\lcm_i x_i=W(r)$, $c_i\mid A$, $S\mid C$ and $S\le M$. This implies coverage of every $n\ge k!$ by such representations.
+
+Indeed, incrementing $r$ by $A L_0$ preserves every pairwise gcd of the $x_i$. The gcd for indices $i,j$ divides $c_i c_j|j-i|$ by subtraction of the cross products, and both increments are multiples of that quantity. The same divisibility applies after the shift, so both directions hold. The ratio $\prod_i x_i/\lcm_i x_i$ is determined by those gcds. To see this, insert the entries one at a time. The ratio is multiplied by the gcd of the new entry with the preceding lcm, which equals the lcm of its pairwise gcds with the preceding entries. The ratio therefore stays equal to $\prod_i c_i$. Taking $C/S$ shifts adds exactly $CA L_0$ to the sum.
+
+Conversely, if the whole tail has weighted witnesses with $S\le M$, we may take $A=C=L_1$. This explains the scope of the finite test. It characterizes this bounded construction. No converse for arbitrary representations is assumed.
+
+\page{03}{How one row can certify infinitely many sums}
+This section concerns the small lengths. It helps to choose multipliers that work on an entire arithmetic progression of starting points. For a start class $r\equiv R\bmod P$, let $H_p$ denote the largest power of $p$ at most $k$ and put
+\[
+ d_i(R,P)=\prod_{\substack{p<k\ \mathrm{prime}\\ \gcd(P,H_p)\mid R+i}}p^{v_p(A_i)}.
+\]
+Any $c_i$ with $d_i(R,P)\mid c_i\mid A_i$ meets Lemma~3 throughout the class. Indeed, the block contains a multiple of $H_p$, so a maximizing site must be such a multiple. The gcd test includes every site at which this can happen.
+
+If a tuple has slope $S$ and moment $Z$, it witnesses every integer
+\[
+ n\equiv SR+Z\pmod{PS},\qquad n\ge (k-1)S.
+\]
+To recover the start, put $r=(n-Z)/S$. This is positive since $Z<(k-1)S$. Reversal gives another row with start class $-R-(k-1)$ and moment $(k-1)S-Z$, so also the negative of the original residue.
+
+\topic{Computing many moments together}
+Split the positions into two groups. On the first, use $c_i=m_i+x_i$ with $m_i=d_i$. On the second, choose a scale $q$, take $m_i=\lcm(d_i,q)$ and use $c_i=m_i+q y_i$. Use only multiples of $m_i$ dividing $A_i$. Fix the sums $t=\sum x_i$ and $h=\sum y_i$ so that $\sum m_i+t+qh=S$.
+
+For each group the following recursion computes its attainable moments at each sum. Start with $F(0)=\{0\}$ and all other sets empty. With allowable increments $E_i$ at the next position $i$, replace the array by
+\[
+ F_{\rm new}(s)=\bigcup_{\substack{a\in E_i\\a\le s}}\{w+ia:w\in F(s-a)\}.
+\]
+Induction gives exactly the required set because the last increment is independent of earlier choices. The implementations store a set as an integer whose set bits are its members. They may omit choices or reject partial sums that cannot reach the target.
+
+Write $U,V$ for the two resulting moment sets at $t,h$. The full moments are $\sum i m_i+U+qV$. For each $0\le a<q$ compute
+\[
+ J_a=\bigcup_{\substack{u\in U\\u\equiv a\bmod q}}\left(V+\frac{u-a}{q}\right).
+\]
+Every $b\in\bigcap_a J_a$ certifies all $q$ integers $qb,\ldots,qb+q-1$ in $U+qV$. Thus even a short list of consecutive common indices can cover a long interval in the original sum. The test is sufficient even if some other available moments are discarded.
+
+Rows may share several start classes by taking the lcm of the corresponding $d_i$ at each site. We may strengthen $d_i$ further to any multiple dividing $A_i$. For three groups at scales $1,q,Q$ with $q\mid Q$, apply the block test first to the first two groups, then to the resulting indices and the third group at relative scale $Q/q$. Each new index gives a whole block of $Q$ moments.
+
+\page{03b}{Replaying the first seven lengths}
+The cases through nine have earlier proofs~\cite{jiao,dzako,para}. Here is a short separate computation of those cases. It is useful because it lets the whole argument be checked with the same finite-progression principle.
+
+\topic{A broader choice of coefficients}
+For $r\equiv R\bmod P$ set $u_i=\gcd(P,R+i)$. Then $u_i\mid r+i$, so
+\[
+             F_i=\lcm\left(A_i,\prod_{j\ne i}u_j\right)\mid W_i .
+\]
+At lengths three through seven allow all divisors of $F_i$. At eight and nine use the divisors of $A_i$. In each case require $p^{v_p(A_i)}\mid c_i$ whenever $p<k$ is prime and $i$ maximizes $v_p(u_i)$. This includes every index maximizing $v_p(r+i)$ since the valuations are truncated at $v_p(P)$. The proof of Lemma~3 uses just $c_i\mid W_i$ and the divisibility at the maximizers, so the larger menu works as well.
+
+\topic{A small table of periods}
+At lengths three through seven take all slopes $S$ dividing $C$ with $k\le S\le S_{\max}$. At eight and nine use just the slope $C$. The single-group recurrence of Section~3 applied to the multipliers themselves yields every moment $Z$ to be tested. For each such moment mark $SR+Z$ modulo $PS$ and its copies modulo $PC$. Use each of the $P$ possible start classes. The last column gives the first sum guaranteed by these progressions.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $N(k)$ & $P$ & $C$ & $S_{\max}$ & $PC$ & $(k-1)S_{\max}$\\
+\midrule
+3 & 6 & 12 & 120 & 10 & 1\,440 & 20\\
+4 & 13 & 12 & 72 & 18 & 864 & 54\\
+5 & 18 & 12 & 240 & 24 & 2\,880 & 96\\
+6 & 33 & 60 & 60 & 60 & 3\,600 & 300\\
+7 & 40 & 60 & 120 & 120 & 7\,200 & 720\\
+8 & 153 & 120 & 720 & 720 & 86\,400 & 5\,040\\
+9 & 226 & 60 & 1\,575 & 1\,575 & 94\,500 & 12\,600\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program in \file{small/replay3-9/} checks that all $PC$ residues are marked. The only rows for which the last column exceeds $k!$ are the first two. For $k=3$ the program checks the sums 6 through 19 directly using summands from the divisors of 6 or 24 with the indicated lcm. For $k=4$ it checks 13 through 53 using the divisors of 24. In both cases it recomputes the lcm of every accepted tuple. Together with Section~1 this proves the claim for these seven lengths.
+
+\page{04}{Progression covers from ten through twenty-two}
+At length ten, the common slope $7560$ and start period $60$ give $453600$ classes. Positions $0,1,2,7,8,9$ carry a factor of seven. Fixing their parities after division by seven permits a scale of fourteen on these positions. The Lean proof checks 2405 entries for the middle four positions across 24 grids, certifying the tail from $75600$.
+
+At eleven, the Lean proof uses slope $42000$ and period $2\,520\,000$. Away from positions $4,5,6$ every multiplier is a multiple of 56 apart from at most one site, whose residue is fixed in that grid. It checks 1027 middle triples across 42 grids, giving the tail from $462000$. Section~1 supplies all earlier sums. The table gives the separate arithmetic replay, which uses a smaller period at eleven.
+
+\topic{Periods and minima}
+For lengths ten through thirteen the replay programs check witnesses or attainable moments directly. Beginning at fourteen they use interval compression as in Section~3. The periods count residues covered, including those proved in groups.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $N(k)$ & Common period & Interval-table rows\\
+\midrule
+10 & 375 & 453\,600 & --- \\
+11 & 386 & 1\,944\,000 & --- \\
+12 & 1\,317 & 129\,600\,000 & --- \\
+13 & 1\,330 & 1\,555\,200\,000 & --- \\
+14 & 2\,397 & 5\,443\,200\,000 & 172 \\
+15 & 2\,984 & 25\,401\,600\,000 & 521 \\
+16 & 33\,705 & 522\,547\,200\,000 & 1\,402 \\
+17 & 33\,722 & 8\,230\,118\,400\,000 & 2\,825 \\
+18 & 72\,323 & 73\,766\,246\,400\,000 & 1\,240 \\
+19 & 72\,342 & 7\,302\,858\,393\,600\,000 & 3\,781 \\
+20 & 269\,451 & 73\,007\,837\,179\,200\,000 & 17\,784 \\
+\extrarows
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each length all row periods $PS$ divide the stated common period. The interval computation starts with all residues untreated. On passing from a period $d$ to a multiple $fd$, copy every untreated interval to its $f$ translates. Remove only intervals proved by rows whose periods divide the new period. By induction every uncovered class lies in the untreated list. The final list is empty.
+
+Each certificate row of slope $S$ covers its residues from $(k-1)S$ onwards, and at each length $(k-1)\max S\le k!$. The initial interval from Section~1 therefore joins the infinite tail. The accompanying replays also check an initial interval independently. At ten, for example, the arithmetic replay only needs the tail from $68040$, while the separate Lean implementation uses $75600$.
+
+Earlier reports by \texttt{@xup5} and \texttt{@Falcury} already address $k=10$~\cite{xup,fal}. The period here is $168$ times smaller than the reported $76\,204\,800$. This compares the two periods, without asserting optimality or priority.
+
+\page{05}{The common divisor at unassigned sites}
+We turn to the construction for $k\ge50$. Throughout, a site is assigned if it receives a prime in Lemma~3, with just one maximizing site chosen per prime. Put $H=\floor{k/2}$, $t=\ceil{\log_2 k}$ and let $\pi$ count the primes strictly below $k$.
+
+\emphlead{Lemma 4 (a common divisor).}
+At every unassigned site $i$ we have $G\mid D_i$, where
+\[
+ G=\prod_{p^a<k} p^{\max(1,\floor{k/p^a}-1)}
+   =\frac{k!}{\lcm(1,\dots,k)}\prod_{k/2<p^a<k}p .
+\]
+Both products run over primes $p$ and positive exponents $a$.
+
+\emphlead{Proof.}
+For each power $d=p^a<k$, at least $\floor{k/d}-1$ multiples of $d$ remain after site $i$ is removed. At least one remains even if there was just one to start with, because that site would have been assigned to $p$. The factorial $M$ also contributes at least the displayed exponent at each level, since $\floor{(k-1)/d}\ge\max(1,\floor{k/d}-1)$. Summing over powers proves the claim. The second formula follows by counting exponents.\hfill$\square$
+
+In particular $\lcm(1,\ldots,k-1)\mid G$ and $\floor{(k-1)/2}!\mid G$. The latter follows by comparing floors at each prime power. The exponents of $G$ are nondecreasing in $k$.
+
+\topic{Why the common divisor is sharp}
+The distinction between $A_i$ and $D_i$ matters. The former depends only on the index. The latter can be larger at a site left free by the assignment of primes, and in this setting a uniform divisor can be determined exactly.
+
+Put $\Lambda_H=\lcm(1,\ldots,H)$. The common divisor of Lemma~4 has the equivalent forms
+\[
+ G=\gcd\left(M,\frac{k!}{\Lambda_H}\right)
+    =\frac{M}{\Lambda_H/\gcd(k,\Lambda_H)}.
+\]
+Indeed, in passing from $M$ to $G$ the exponent decreases by one for each prime power $q\le H$ of the prime in question that does not divide $k$. These are precisely the contributions to $\Lambda_H/\gcd(k,\Lambda_H)$. The equality with the gcd follows by writing $k!=kM$ and using $\Lambda_H\mid M$.
+
+\emphlead{Proposition 5.}
+For $k\ge2$ a positive integer $d$ divides $D_i$ in every block at each site that can be left unassigned if and only if $d\mid G$. In particular, it suffices to test the lower half of the block $1,\ldots,k$.
+
+\emphlead{Proof.}
+Sufficiency is Lemma~4. In the first block the entries $h=1,\ldots,H$ can all be left free. Whenever $h$ is a maximizing entry, $2h$ also maximizes, so one may always assign the prime to the last maximizing entry. At entry $h$ we have $W_i=k!/h$. Thus $d$ must divide $M$ and satisfy $hd\mid k!$ for every such $h$. Equivalently, $d\mid M$ and $\Lambda_Hd\mid k!$. This is exactly $d\mid G$.\hfill$\square$
+
+\page{05b}{A carry argument and two approximation tests}
+\emphlead{Another proof of sufficiency.}
+Here is the argument used in \file{kernel/FreeLCM.lean}. Assume $d\mid M$ and $hd\mid k!$ for $1\le h\le H$. For a prime $p<k$ let $P=p^a$ be the full $p$-part of a free entry. Some other entry is a multiple of $P$, hence $P<k$. If $P\le H$, then $Pd\mid k!$ suffices to give $v_p(d)\le v_p(W_i)$.
+
+If $P>H$, then $(P/p)d\mid k!$. Write the block as $n+1,\ldots,n+k$, and take the earlier of two multiples of $P$, say $n+s$. Then $1\le s\le k-P<P$ and
+\[
+ (n\bmod P)+(k\bmod P)=(P-s)+(k-P)\ge P.
+\]
+By Kummer's theorem this carry contributes a factor $p$ to $\binom{n+k}{k}$. Consequently $v_p(W(r))\ge v_p(d)+a$, again as required. No prime $p\ge k$ divides $d$.
+
+\topic{Approximating a real number by a divisor}
+Call $(X,U,V)$ admissible if $X>1$, $U,V\ge1$, and for every $G\mid D\mid M$ and every real $V\le z\le D/U$ some divisor $a$ of $D$ satisfies $z/(1+1/X)\le a\le z$.
+
+\emphlead{Ratio test.}
+Start at $1+1/X$. Take integer pairs $(u,v)$ with $u\ge v>0$, each ratio $u/v$ at most the current value before multiplying it in. Require final value at least two. Write $U=\prod u$, $V=\prod v$. If $2^t UV\mid G$, the triple is admissible. Indeed, the products choosing one member per pair, divided by $V$, cover $[1,2]$ up to the downward factor $1+1/X$. Starting at $[1,1+1/X]$, each step adds a scaled interval overlapping the previous one.
+
+For $z$ as above, take the longest initial product $c$ in any ordering of the prime factors of $D/(2^tUV)$, with multiplicities, subject to $cV\le z$. Then $1\le z/(cV)\le2^t$, since the next prime is at most $k$ or all factors were used. Apply the preceding interval argument after scaling by a power of two. The result, multiplied by $c$, is a divisor of $D$.
+
+\emphlead{Cyclic test.}
+Take odd $F$ and $0\le a<b$ with $2^{b-a+t} F\mid G$. For divisors $d$ of $F$ in $[2^a,2^b)$, sort the numbers $d/2^{\floor{\log_2 d}}$. Require the list to be nonempty and every successive ratio at most $1+1/X$, including twice the first divided by the last. Then one may take
+\[
+                  U=\ceil{F/2^a},\qquad V=2^b.
+\]
+For $2^b\le z\le 2^{b+t}$, let $l=\floor{\log_2 z}$. Choose the preceding normalized divisor at exponent $l$, or at $l-1$ for wraparound. The required power of two lies between $0$ and $b-a+t$. For larger $z$, use the initial product argument above with $D/(2^{b-a+t}F)$. If the entire product is used, $z/c\le 2^{b+t}$ follows from $U\ge F/2^a$.
+
+For either test, $(X,V,2U)$ is admissible as well. Apply the original test to $(1+1/X)D/z$, then divide $D$ by the divisor obtained.
+
+\page{06}{Choosing a scale and a block}
+For the rest of the construction we can take either type of divisor test. We now explain why choosing the block first would cause a problem. At the endpoints $A_i=M$, so an assigned site there could consume the entire budget $S\le M$. In particular it pays to control the site assigned to the prime two, which carries a large share of the factorial.
+
+\topic{Making the costly multiplier affordable}
+Fix $n\ge k!$. Let $B_*$ be the first power of two strictly greater than $k$ and set
+\[
+ h=H-1-B_*/32,\quad
+ C=\max\left\{\frac M{\binom{k-1}h},\,\frac M{2^{v_2(M)}}\right\},\quad
+ \Lambda=\lcm(1,\ldots,31).
+\]
+Here $h$ is a positive integer. Let $T$ be the correction range specified in Section~7. Take $S_*$ to be the smallest multiple of $\Lambda$ at least
+\[
+                 32\cdot31\bigl(k+3T+C+\pi\floor{\sqrt M}\bigr).
+\]
+Require $S_*\le M$. Among the 32 points $j n/(B_*S_*)$ modulo one, $0\le j\le31$, two have circular distance at most $1/32$. Hence there is a $q\in\{1,\ldots,31\}$ for which $n/S$ is within $B_*/32$ of a multiple of $B_*$, where $S=S_*/q$ is integral.
+
+Choose $r$ nearest $n/S-k/2$ and put $y=n/S-r$. Then $r\ge1$ and $|y-k/2|\le1/2$. The indicated multiple of $B_*$ lies at an index within $B_*/32+1/2$ of $k/2$, so its distance from either end is at least $h$ by integrality. Since $B_*>k$, it is the unique maximizing site for two.
+
+At assigned sites put $c_i$ equal to the product of the full $p$-parts of $A_i$ for their assigned primes. The site for two costs at most $M/\binom{k-1}h$. Every other assigned multiplier is odd. Each is thus at most $C$, and their product divides $M$. At most one can exceed $\sqrt M$, giving the sum bound $C+\pi\floor{\sqrt M}$.
+
+\page{07}{Reserving positions for the two corrections}
+Choose $m\ge1$ radices $b_0,\ldots,b_{m-1}\ge2$. Set $P_0=1$, $P_{j+1}=b_jP_j$ and $T=P_m$. Require $b_{m-1}<k$, and require $aP_j\mid G$ for $1\le a\le2b_j-1$. At the last digit the range $1\le a\le b_{m-1}$ suffices. We divide the remaining work between exterior pairs, nested pairs and exact corrections.
+
+\emphlead{Exterior pairs.}
+Choose $L\le0.39k$ and $1\le s\le L-\pi$. In the first and in the last $L$ positions rank the unassigned sites by increasing $d_i=M/D_i$. Pair the two lists at ranks $j=0,\ldots,s-1$. Both entries at rank $j$ satisfy
+\[
+ D_i\ge \max\left\{\frac M{\binom{k-1}{L-1}},\
+ \floor{\frac M{\max(k,\ceil{E^{1/(L-\pi-j)}})}}\right\},
+ \qquad E=\prod_{\substack{d=p^a<k\\0<k\bmod d<L}}
+ p^{\floor{(L-1-(k\bmod d))/d}} .
+\]
+
+To see the second bound, take one end, reflecting the indices if necessary. View $v_p(M)-v_p(W_i)$ as a sum over $d=p^a$. A positive contribution at a level is just one. It requires $u=k\bmod d>0$, exactly $\floor{k/d}$ multiples of $d$ in the block, and the removal of one such multiple. In that event the first multiple has index at least $u$. Thus there are no such indices in the end if $u\ge L$, and otherwise there are at most $1+\floor{(L-1-u)/d}$.
+
+If the maximizing site for $p$ is in this end, it removes one of these candidates whenever the level contributes. For the other primes the extra factors at all levels multiply to at most $k$ per prime. If the end contains $b$ assigned sites, at least $b$ distinct primes have their maximizing sites there. Consequently the product of the $d_i$ over unassigned sites in the end is at most $E k^{\pi-b}$. At rank $j$ there are $L-b-j=(L-\pi-j)+(\pi-b)$ entries at least that large in the ordering. Taking roots gives the second bound. The first follows from $A_i\mid D_i$.
+
+\emphlead{Correction pairs.}
+Require $m\le H-\pi-2s$. From the natural disjoint pairs of successive indices, reserve $m$ pairs disjoint from the assigned sites and the exterior pairs. A forbidden site destroys at most one natural pair.
+
+\emphlead{Nested pairs.}
+Choose $J,g\ge1$ with $2J+g-1\le k-\pi-2s-2m$. Take the $J$ leftmost and $J$ rightmost remaining free sites. Pair them from the inside out, always taking the closest unused site on each side. Pair $\ell$, numbered from zero, has width at least $g+2\ell$. Its two $D_i$ are at least $M/\binom{k-1}H$.
+
+\page{08}{Reducing the mass and the moment together}
+At every unassigned site start with one, except that correction pair $j$ starts at $(b_j,1)P_j$. The total on these pairs is at most $3T$, since $(b_j+1)P_j\le3(P_{j+1}-P_j)$. Let $B_0,B_1$ denote the total mass and first moment of this baseline, including assigned sites. Then $B_0\le S/32$. Start the descent with
+\[
+ R=S-B_0,\qquad B=yS-B_1-\floor{T/2},\qquad A=S_*/d,
+\]
+where $d$ is the largest power of two at most $q$ from Section~6. Both $R$ and $B$ are integers. As $d/q\ge16/31$, we have $A/2\le R\le A$. Moreover
+\[
+ \frac1k\left|\frac B R-\frac k2\right|
+ \le \frac1{2k}+\frac1{31}+\frac1{186k}<0.05.
+\]
+Indeed, subtract $k/2$ after writing $B/R=y+(yB_0-B_1-\floor{T/2})/R$, and use $S\ge96T$.
+
+Use the exterior pairs first, then the nested pairs. Stop when $A\le\floor{(T-2)/(2k)}$. Maintain $A/2\le R\le A$. Before an exterior pair require $B/R$ within $0.05k$ of $k/2$. Before a nested pair require it within a quarter of its width of its midpoint.
+
+For the current pair $p<q'$ let $D$ be the lower bound on both $D_i$ from Section~7. Choose an admissible $(X,U,V)$ with $AU\le D$ and $(f-1)A\ge2X$. Use the following target center $c$, shrinkage parameter $f$, and additional requirements.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Step & Target center $c$ & $f$ & Required inequalities\\
+\midrule
+Exterior, except last & $k/2$ & $16$ & $X\ge60(f-1),\ A\ge32V$\\
+Last exterior & First nested midpoint & $\ceil{4k/g}$ & $X\ge60(f-1),\ A\ge32V$\\
+Nested $\ell$ & Next nested midpoint & $2$ & $X(g+2\ell)\ge16k,\ A\ge16V$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the final nested step use its own midpoint. Put $\rho=(f-1)A/X$ and choose real increments $u,v$ solving
+\[
+ u+v=R-\rho,\qquad pu+q'v=B-c\rho.
+\]
+At exterior steps each increment is at least $A/32$. Indeed the numerator of $v$ is $B-pR-(c-p)\rho$, at least $(k-p)((0.06/0.61)R-\rho)$ since $p\le0.39k$. Divide by $q'-p\le k-p$ and reflect about $k/2$ for $u$. At nested steps both increments are at least $A/8-k\rho/(q'-p)\ge A/16$.
+
+\page{09}{Rounding and exact recovery}
+The numbers $1+u,1+v$ lie in $[V,A]$ since $\rho\ge2$. At each of the two sites apply the downward approximation property to its own $D_i$, replacing the initial one by the divisor obtained. The increments are nonnegative integers. The sum $z$ of the two shortfalls satisfies
+\[
+                0\le z\le(R-\rho+2)/X\le A/X.
+\]
+Subtract actual increments from $R$ and their moment from $B$. With $A'=\floor{fA/X}$, the updated $R'=\rho+z$ satisfies $A'/2\le R'\le A'$. This uses integrality for the upper bound. The updated moment $B'$ has
+\[
+ \left|B'/R'-c\right|\ \le\
+ \frac{z}{\rho+z}\max(|p-c|,|q'-c|)
+ \ \le\ \frac{\max(|p-c|,|q'-c|)}{f}.
+\]
+For another exterior step this is at most $k/32$. At the transition to the first nested pair it is at most $g/4$. Thereafter containment in the next pair gives at most one quarter of its width. This proves all the invariants, including $0\le B\le kR$ at stopping.
+
+\topic{The correction digits}
+Write the final $R$ in the reserved radices, $R=\sum_j e_jP_j$ with $0\le e_j<b_j$. Its last digit vanishes since $R<T/b_{m-1}$. At reserved pair $(i,i+1)$ for digit $j$ replace $(b_j,1)P_j$ by
+\[
+                   (b_j-a_j,\ 1+a_j+e_j)P_j,\qquad 0\le a_j<b_j .
+\]
+Both entries divide $G$ by Section~7. The increase in mass is $e_jP_j$ and the increase in moment is $(i+1)e_jP_j+a_jP_j$. The first terms sum to some $Y\in[0,kR]$. The second terms can realize any integer in $[0,T-1]$. In particular, they can supply $\floor{T/2}+B-Y$ since $2kR\le T-2$. We now have mass $S$ and moment $yS$, as required. Lemma~3 gives the lcm.
+
+\topic{The finite parameter check}
+For $50\le k<4096$ take $s=\max(3,\floor{k/18})$, $m=4$, $L=\floor{0.39k}$ and $g=2$, except that $g=3$ at $k=53$. Take the largest permitted $J$. Put $W=\lcm(1,\ldots,k-1)$. Each of the first three radices is the largest divisor of $G/(P_jW)$ at most $H$, and the last is $k-1$.
+
+The exact check in \file{tail/check.py} verifies the inequalities and finds a valid sequence of triples for every length and every $d\in\{1,2,4,8,16\}$. The longest sequence takes 985 steps. The data file contains 105 certificates. Use the certified lower bounds on $D_i$ when choosing the sequence, even if a particular block permits more precision. The caps then depend only on $k$ and $d$.
+
+\page{10}{A uniform choice for every length above 4095}
+Let $k\ge4096$, $\ell=\floor{\log_2 k}$ and $X=2^{4(\ell+1)}$. Section~11 and the calculation following it give a ratio test with
+\[
+ X\le V\le U\le 2^{0.35k},\qquad 2^tUV\mid\floor{(k-1)/2}!\mid G.
+\]
+We use $\pi\le0.16k$. A sieve checks even the count of primes up to and including $k$ for $4096\le k<16384$. For $k\ge16384$, every prime in $(\ceil{k/2},k]$ divides $\binom{k}{\floor{k/2}}\le2^k$. There are at most $k/13$ such primes. The bound follows by induction since $0.16\ceil{k/2}+k/13\le0.16k$.
+
+Take all radices equal to $b=2^{\ell-3}$, with $m$ least such that $T=b^m\ge2000kV$. Then $T<2000kbV$ and
+\[
+ \log_2 T\le0.35k+11+2(\ell+1)\le0.40k,\qquad m\le0.05k.
+\]
+Each $a\le2b-1$ divides $G$. The exponent of two in $G$ is at least $k-2\ell-1$, by the binary digit formula for $v_2(k!)$. Thus $ab^j\mid G$ for $0\le j<m$. Set
+\[
+ L=\floor{0.39k},\qquad s=\ceil{k/16},\qquad g=1,\qquad J=\ceil{k/4}.
+\]
+Then $L-\pi-s+1\ge0.16k$, $m\le H-\pi-2s$ and $2J\le k-\pi-2s-2m$.
+
+The largest $H$ factors give $M\ge2^{4k}$. We have $h\ge\floor{(k-1)/3}$, hence $\binom{k-1}h\ge3^{\floor{(k-1)/3}}\ge2^{k/2-2}$ by choosing one element in each disjoint triple. The two-part of $M$ is at least $2^{k-\ell-2}$. Thus $C\le4M\,2^{-k/2}$ and $k+3T+\pi\floor{\sqrt M}\le M\,2^{-k}$. As $\Lambda\le31!<2^{113}$, we get $S_*\le2^{13}M\,2^{-k/2}\le M\,2^{-0.45k}$.
+
+For either exterior list the product of all $d_i$ divides $M$. Indeed, write $f_i=v_p(r+i)$, $F=\sum f_i$, $a=v_p(M)$. Since $F\ge a$, we have $\sum_i\max(0,f_i-(F-a))\le a$ by subtracting $F-a$ at least once if any term is positive. Each chosen rank therefore has $d_i^{0.16k}\le M\le k^k$, giving $D_i\ge M/k^7$. As $k^7\le2^{0.1k}$, the exterior cap satisfies $AU\le M/k^7$.
+
+After $s$ steps the cap is at most $M(4k/X)^s\le M2^{-2k}$, enough for $D_i\ge M/2^k$ on the nested pairs. Before stopping, $A>(T-2)/(2k)\ge999V$. All lower bounds follow from $V\ge X\ge240k$. After $J$ more steps the bound $M2^{-2k}(2/X)^J\le1$ forces termination. The linear estimates in $k$ against affine functions of $\ell$ hold at $4096$ and then by doubling at successive powers of two.
+
+\page{11}{Building the ratios for the infinite tail}
+For $12\le\ell\le14$ the file \file{tail/dyadic.json} lists integers $x$ for the ratio test using $(u,v)=(x^2,x^2-1)$. It suffices to test at $k=2^\ell$ using the stronger exponent $\ell+1$ in place of $t$. The factorial and the upper bound on $U$ are nondecreasing throughout that block, and $X$ is constant. Exact multiplication gives the following checks, reproduced by \file{tail/check\_large.py}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+First $k$ & Last $k$ & Number of pairs & Binary digits of $U$\\
+\midrule
+4\,096 & 8\,191 & 54 & 1\,390\\
+8\,192 & 16\,383 & 58 & 1\,607\\
+16\,384 & 32\,767 & 62 & 1\,841\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{An explicit construction for $\ell\ge15$}
+Write $e=4(\ell+1)$ so $X=2^e$. For $s=e,e-1,\ldots,1$ in that order, take two copies of a pair such that
+\[
+            1+2^{-s-1}\le u_s/v_s\le1+2^{-s}.
+\]
+Before the first copy at $s$, the running bound is at least
+\[
+ (1+2^{-e})\prod_{i=s+1}^e(u_i/v_i)^2
+ \ \ge\ 1+2^{-e}+\sum_{i=s+1}^e 2^{-i}=1+2^{-s}.
+\]
+Thus the ratio test holds at both copies and the final bound reaches two.
+
+For $s\le18$ set $x_s=\floor{2^{s/2}}+1$, $u_s=x_s^2$ and $v_s=x_s^2-1$. Then $2^s\le v_s\le2^{s+1}$, directly at $s=1$ and by $x_s\le2^{s/2}+1$ otherwise.
+
+For $s\ge19$ use the symmetric Prouhet--Tarry--Escott solution in MacLeod~\cite{mac}. With $\mathcal A=\{2,16,21,25\}$ and $\mathcal B=\{5,14,23,24\}$, expansion gives
+\[
+ \prod_{b\in\mathcal B}(z^2-b^2)-\prod_{a\in\mathcal A}(z^2-a^2)
+   =1\,210\,809\,600=:C_0 .
+\]
+Set $y_s=(C_0\,2^s)^{1/8}$, $\lambda=213/200$ and $q_s=\ceil{\lambda y_s}$. Take the two products at $z=q_s$ as $u_s,v_s$ respectively. Since $y_s>70$, we have $q_s^2-625\ge y_s^2$ and $q_s\le(27/25)y_s$. Therefore
+\[
+ C_0\,2^s\le v_s<u_s\le(27/25)^8 C_0\,2^s<2C_0\,2^s,
+\]
+which proves the claimed ratio and also gives $V\ge X$ from the first pair.
+
+\page{11b}{Fitting all the factors into the factorial}
+We must reserve the prime powers used by every pair, even if the same prime occurs many times. Write $U=\prod_s u_s^2$ and $V=\prod_s v_s^2$. Since $u_s<2^{s+33}$ in both constructions,
+\[
+ \log_2 U<e(e+67)<0.35k.
+\]
+The last inequality holds at $e=64,\ k=2^{15}$, and increasing $e$ by four multiplies $e(e+67)$ by less than two thereafter.
+
+If products divide $d_1!,\ldots,d_j!$, their product divides $(d_1+\cdots+d_j)!$ by the integral multinomial coefficient. To bound the required sum, we group factors into lists of distinct positive integers. Each list costs at most its largest integer.
+
+\emphlead{Small indices.}
+For $s\le6$ each of $x_s(x_s-1)$ and $x_s(x_s+1)$ divides $10!$. The cost including two copies is at most $4\cdot6\cdot10$. For $7\le s\le18$ the triples $x_s-1,x_s,x_s+1$ are disjoint since $(\sqrt2-1)2^{s/2}>4$. Their largest entry is 514. Thus $\prod_s x_s(x_s-1)$ over this range divides $514!$, as does $\prod_s x_s(x_s+1)$. Both copies together cost at most $4\cdot514$.
+
+\emphlead{Larger indices.}
+Here $u_sv_s$ is a product of sixteen distinct positive integers in $[q_s-25,q_s+25]$. Within each row, group the indices by residue modulo $d$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Index $s$ & Step $d$ & Lower bound for $y_s$ & Upper bound for $q_s+25$\\
+\midrule
+$19$ to $34$ & $6$ & $70.8$ & $304$\\
+$35$ to $43$ & $2$ & $280$ & $631$\\
+$44$ to $e$ & $1$ & $610$ & $\lambda y_e+26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row $q_{s+d}-q_s>\lambda(2^{d/8}-1)y_s-1>50$, using $2^{d/8}-1>0.68,0.18,0.09$ respectively. The endpoint bounds follow by taking eighth powers, with $y_{34}<260$ and $y_{43}<568$. The intervals within a group are disjoint. Thus each group costs at most its largest $q_s+25$ per copy.
+
+Adding the costs gives $UV\mid D!$, where
+\[
+ D=4\cdot6\cdot10+4\cdot514+12\cdot304+4\cdot631+2(q_e+25)=8468+2(q_e+25).
+\]
+Finally $D+2t\le8468+2(\lambda y_e+26)+2(\ell+1)\le2^{\ell-1}-1\le\floor{(k-1)/2}$. This holds at $\ell=15$ by $y_{64}<3500$. Increasing $\ell$ by one multiplies $y_e$ by $\sqrt2$, so the middle expression grows by a factor below two. Since $2^t\mid(2t)!$, this proves the required divisibility and completes the construction.\hfill$\square$
+
+\page{12a}{The intermediate lengths from 33 through 49}
+For these lengths the simple relative-error estimates of Section~8 use too many positions. We make three changes. We check the actual divisor gaps at each scale, bound their errors by an affine function and choose the target center to favor whichever side has the larger potential error. We also replace the final digit expansion with two pairs of adjacent sites.
+
+\topic{Block and baseline}
+Write $K=k-1$, $H=\floor{k/2}$, and keep $M,\pi,G$ and the assignments from Sections~2 and 5. Use the following parameters. The first row applies whenever no other row does.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Length & $s$ & $g$ & $w$ & $1000\beta$ & $d$ & $100\eta$\\
+\midrule
+Default & 3 & 1 & 7 & 95 & 5 & 25\\
+33 & 2 & 1 & 10 & 140 & 16 & 15\\
+34 & 2 & 2 & 8 & 155 & 16 & 15\\
+35 & 3 & 1 & 8 & 135 & 8 & 16\\
+36 & 3 & 2 & 8 & 135 & 8 & 16\\
+41 & 3 & 2 & 9 & 135 & 8 & 24\\
+47 & 3 & 1 & 8 & 135 & 8 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $B_*$ the smallest power of two satisfying $B_*> k/2+B_* /(w+1)$. Put
+\[
+ t=\tfrac12+B_* /(w+1),\quad h=\ceil{K/2-t},\quad
+ C_2=A_h,\quad C_o=M/2^{v_2(M)}.
+\]
+Write $U=2658$ and define the mass and centered moment bounds
+\[
+\begin{split}
+ E_*&=\pi\floor{\sqrt M}+k+2U,\qquad C=\max(C_2,C_o)+E_*,\\
+ Z_*&=\max(t C_2,K C_o/2)+ K E_*/2.
+\end{split}
+\]
+Let $S_*$ be the least multiple of $\lcm(1,\ldots,w)$ at least $w(Z_*+\beta K C)/(\beta K-1/2)$. In every case $S_*\le M$. For $n\ge k!$ use the circular-distance argument from Section~6 with $w+1$ points. It gives $u\in[1,w]\cap\Z$ such that for $S=S_*/u$, the value $n/S$ is within $B_* /(w+1)$ of a multiple of $B_*$. Take $r$ nearest $n/S-K/2$.
+
+Thus $r\ge1$. The indicated multiple lies within $t$ of the midpoint in the block, since $t<K/2$. It is unique since $B_*>K/2+t$. Its assigned multiplier costs at most $C_2$. Other assigned multipliers cost at most $C_o$. Their product, including the multiplier assigned to two, divides $M$. At most one exceeds $\sqrt M$.
+
+\page{12b}{Choosing the positions and bounding divisor gaps}
+On free sites start at one, except for two reserved adjacent pairs. For those pairs we initially use a virtual mass of at most $2U$ and a moment between zero and $K$ times the mass, specified in Section~12e. Thus the baseline mass $B_0$ and moment $B_1$ satisfy $B_0\le C$ and $|B_1-KB_0/2|\le Z_*$. This uses the bound $t$ for the distance of the site assigned to two from the midpoint and $K/2$ for all other sites. Put
+\[
+ R=S-B_0,\quad B=n-rS-B_1,\quad A=S,\quad
+ \lambda=(A-C)/A,\quad Q=\tfrac12-\frac{A/2+Z_*}{K(A-C)}.
+\]
+Then $\lambda A\le R\le A$ and $QK\le B/R\le(1-Q)K$. We verify $A>C$ and $QK>\pi$ in each case.
+
+\topic{The two sequences of pairs}
+For $j=0,\ldots,s-1$ use the outermost remaining free pair $p<q$. Their deficits $p,K-q$ lie in $[j,j+\pi]$ and sum to at most $2j+\pi$. Cutting off both ends at the last selected pair removes $2s$ free and some $v$ assigned sites. In what remains there are at least $\floor{(k-2s-v)/2}-(\pi-v)\ge H-s-\pi\ge2$ disjoint adjacent free pairs, found by matching neighbors from the left.
+
+Reserve the first and last such pairs. Their starts $p_0,q_0$ satisfy $D=q_0-p_0\ge D_*=2(H-s-\pi-1)$. Of the remaining free sites take the first and last $J$ where
+\[
+                  J=\floor{(k-\pi-2s-4-g+1)/2}\ge1.
+\]
+Pair these as in Section~7, from the inside out. All are in $[s,K-s]$. The width of nested pair $l$ is at least $g+2l$ starting at $l=0$.
+
+\topic{Measuring the rounding errors}
+At site $i$ use divisors of $F_i=G$, except at $k=33,34,37$ where $F_i=\lcm(G,A_i)$. In each case $F_i\mid D_i$. For $2^j\le z<2^{j+1}$ and $z\le F_i$ the program computes an integer $X_j\ge1$ so that rounding $z$ down to a divisor incurs error at most $z/(X_j+1)$. It suffices to check $X_j(v-u)\le u$ for each gap between successive divisors $u<v$ that intersects this range. Indeed $z-u\le z(v-u)/v$ in that gap.
+
+We explain the finite gap check in Section~12f. The next step uses a common affine bound $az+b$ with $a,b\ge0$ for both errors. In each relevant subinterval ending at $z_{\rm hi}$ check $(1/(X_j+1)-a)z_{\rm hi}\le b$. This suffices even when the coefficient is negative.
+
+\page{12c}{Choosing the next center before rounding}
+For current sites $p<q$, assume $\lambda A\le R\le A$. The ratio $B/R$ lies in $[p,q]$ and, after the first step, in $[p+Q(q-p),q-Q(q-p)]$. Given next sites $p'<q'$ put
+\[
+ [L_1,U_1]=[p'+Q'(q'-p'),\,q'-Q'(q'-p')].
+\]
+We choose $\delta$ so that each of $p,q$ is within $\delta(U_1-L_1)$ of this interval.
+
+\emphlead{Between exterior steps.}
+At exterior rank $j<s-1$ put $Q'=\eta$. Each endpoint moves inward by at most $1+\pi$, while the new width is at least $K-\pi-2(j+1)$. Hence we can take
+\[
+                 \delta=\frac{\eta+(1+\pi)/(K-\pi-2(j+1))}{1-2\eta}.
+\]
+
+\emphlead{Entering the nested steps.}
+Put $Q'=1/(2+d)$. The present width is at most $K-2(s-1)$. The next pair is inside it with width at least $g$. Taking the maximum possible distance from one endpoint to the nearer end of $[L_1,U_1]$ gives
+\[
+                 \delta=\frac{(K-2(s-1))/g-1+Q'}{1-2Q'}.
+\]
+
+\emphlead{Between nested steps.}
+Now the next pair contains the present one. Keep $Q'=1/(2+d)$ and take $\delta=Q'/(1-2Q')=1/d$. On the last available step use $\delta=0$ with no next interval.
+
+\topic{A uniform allowance for the errors}
+For $E>0$ set $\rho=\delta E$. For each $c\in[L_1,U_1]$ choose $u,v$ solving
+\[
+         u+v=R-\rho,\qquad pu+qv=B-c\rho.
+\]
+Write $z_p=1+u$ and $z_q=1+v$. On the last step $\rho=0$ and $c$ is immaterial. The finite tests below check $1\le z_i\le F_i$ and provide a common affine error bound $t_i=az_i+b$ such that
+\[
+          \rho\le\lambda A,\qquad
+          t_p+t_q\le a(A+2-\rho)+2b\le E.
+\]
+Crucially this holds for every allowed $c$. We can select $c$ after fixing these bounds, without assuming that the actual rounding errors are continuous functions of $c$.
+
+\page{12d}{Balancing the two rounding errors}
+For $x_+=\max(x,0)$ set
+\[
+ F_L(c)=\sum_{i=p,q}(L_1-i)_+t_i,\qquad F_U(c)=\sum_{i=p,q}(i-U_1)_+t_i .
+\]
+Their sum is at most $\delta(U_1-L_1)E=\rho(U_1-L_1)$. Thus $\rho(c-L_1)-F_L(c)$ is nonpositive at $L_1$ and nonnegative at $U_1$. It is affine in $c$. Choose a zero. Then $\rho(c-L_1)=F_L(c)$ and $\rho(U_1-c)\ge F_U(c)$.
+
+Round down both targets, replacing the ones at these sites. For errors $0\le e_i\le t_i$,
+\[
+ R'=\rho+e_p+e_q,\qquad B'=c\rho+p e_p+q e_q.
+\]
+The two inequalities imply $L_1R'\le B'\le U_1R'$. On the last available step $0\le B'\le KR'$ follows directly. The new cap $A'=\floor{(1+\delta)E}$ suffices since $R'$ is integral. Set $\lambda'=\delta/(1+\delta)$. Then $R'\ge\lambda'A'$. Stop as soon as $A'\le N_0$, defined in Section~12e.
+
+\topic{The domains checked for every center}
+The needed bounds follow from $u=(qR-B-(q-c)\rho)/(q-p)$ and its reflection. Each site is tested for every possible position with the corresponding guarantee on its divisors.
+
+\emphlead{First pair.}
+If a site's deficit from its nearer end is $i$, the opposite deficit is at most $\pi-i$. Put $f(i)=(QK-i)/(K-i)$. The target lies in
+\[
+            [1+\lambda A f(\pi-i)-\rho,\ 1+A(1-f(i))].
+\]
+Indeed the share of $R$ before subtracting the $\rho$-term is at least $f(\pi-i)$, by $B/R\in[QK,(1-Q)K]$ and monotonicity of $f$. The opposite share is at least $f(i)$. The center is between the two sites.
+
+\emphlead{Later exterior pairs.}
+The same argument uses shares in $[Q,1-Q]$, giving $[1+\lambda A Q-\rho,\,1+A(1-Q)]$.
+
+\emphlead{Nested pairs.}
+At rank $l$ use
+\[
+            [1+\lambda A Q-\rho(K-2s)/(g+2l),\ 1+A].
+\]
+This accounts for the center moving outside the current pair. The center stays in $[s,K-s]$ when needed. The lower bounds give nonnegative increments, so neither can exceed $A$. We take the weakest gap guarantee over all sites at every exponent.
+
+\page{12e}{Recovering the exact sum on four sites}
+Set $L_0=256$, $U=2658$ and $N_0=\floor{(U-L_0-2)D_*/K}$. Write $p=p_0$, $q=q_0$ and $D=q-p$. The two reserved pairs have virtual totals
+\[
+ b_0=L_0+1+\ceil{(p+1/2)N_0/D},\quad
+ a_0=L_0+1+\ceil{(K-q-1/2)N_0/D}.
+\]
+Use mass $T_0=a_0+b_0$ and moment $pT_0+Db_0+\floor{T_0/2}$. These meet the baseline bounds since $a_0,b_0\in[L_0,U]$ and $q+1\le K$.
+
+On stopping, $0\le R\le N_0$ and $0\le B\le KR$. Set
+\[
+ T=T_0+R,\qquad Y=Db_0+\floor{T_0/2}+B-pR.
+\]
+Choose $b$ nearest $(Y-\floor{T/2})/D$, put $a=T-b$ and $h=Y-Db-\floor{T/2}$. We have $|h|\le\floor{D/2}$. The values $b,a$ differ by at most $1/2+1/(2D)<1$ from
+\[
+ b_0+\frac{B-(p+1/2)R}{D},\qquad
+ a_0+\frac{(q+1/2)R-B}{D}
+\]
+respectively. Both reference values are in $[L_0+1,U]$. For example, the first is at least $b_0-(p+1/2)N_0/D$ and at most $L_0+2+KN_0/D\le U$. Integrality gives $a,b\in[L_0,U]$.
+
+\topic{A finite statement independent of the block}
+Let $F$ be the value of $G$ at length 32. Then $F\mid G$ at all these lengths. For each $a,b\in[256,2658]\cap\Z$, each integer $2\le D\le47$ and every integer $|h|\le\floor{D/2}$, there is a $j\in\{-2,-1,0,1,2\}$ for which, writing $A_0=a+j$, $C_0=b-j$, one can choose
+\[
+ \text{positive divisors } A_0-x,\ x,\ C_0-y,\ y\text{ of } F
+ \quad\text{with}\quad x+y=\floor{(a+b)/2}+h+jD.
+\]
+The direct finite check is described on the next page. Put these four divisors in order at $p,p+1,q,q+1$. Their mass is $T$, and their moment is
+\[
+               pT+DC_0+x+y=pT+Y .
+\]
+They supply exactly the additional mass $R$ and moment $B$ relative to the virtual baseline. Since $2\le D\le k-2\le47$, this finishes the construction for every tested plan.
+
+\page{12f}{Verifying the intermediate range}
+\emphlead{Divisor profiles.}
+For each $F_i$ write $F_i/r_0=2^e F'$ with $F'$ odd. Set $r_0=1$ unless an initial power of three must be removed to keep $F'$ within 125 bits. The code checks divisibility. For each odd divisor $a$ of $F'$ put $l=\floor{\log_2 a}$ and sort by the exact integer $2^{125-l}a$. Each such integer contributes to the significand lists at exponents $l,\ldots,l+e$. The scan in \file{profiles.cpp} records the minimum of $\floor{u/(v-u)}$ over consecutive entries $u<v$ in each list, capped at $2^{50}$. Between lists take the last entry and twice the next first entry. Charge that gap to both lists. These are all gaps, since each list is checked to be nonempty and includes every divisor at that exponent.
+
+For $r_0>1$, one can round directly in a complete interval below $F_i/r_0$, or round $z/r_0$ and multiply back by $r_0$. If $r_0$ has $b$ binary digits, the latter input has exponent $j-b$ or $j-b+1$ when $z$ has exponent $j$. Use the weaker of these two guarantees on the possible domain. The routine \file{fill} uses the better available method for each interval.
+
+\emphlead{Affine inequalities.}
+In \file{intermediate/verify.py} the routine \file{affine\_bound} proposes $E,a,b$, then checks the final error bounds afresh for every relevant interval. The function \file{check\_one} checks the domains, site counts and inequalities with exact fractions. Every one of the 17 lengths and every denominator $u$ passes. There are 54 distinct divisor profiles. The longest plan takes thirteen steps. One close case is $k=42$, where the largest final cap is $466$ and the allowed value is $468$.
+
+\emphlead{Two checks on the four sites.}
+The program \file{direct.cpp} lists every possible split $x$ of each pair total $A_0$ by testing $x\mid F$ and $A_0-x\mid F$. For each $a,b$ and $j$ it combines these lists using a 47-bit window of possible values of $h$. It checks the whole range $-23$ to $23$ first at $j=0$. For each of the $477\,540$ triples $(a,b,h)$ still missing, it tests all applicable $D$ with $j=\pm1,\pm2$. None remain.
+
+A separate implementation in \file{quad.cpp} uses sets $V_t=\{x-\floor{t/2}:x,t-x\text{ positive divisors of }F\}$. It checks whether
+\[
+ h+jD-\mathbf 1_{\{A_0\ {\rm even},\,C_0\ {\rm odd}\}}\in V_{A_0}-V_{C_0}.
+\]
+This is equivalent by taking $C_0-y$ in the second set and expanding the floors. That program allows $|j|\le4$ and reports that two suffices. It obtains the same initial count.
+
+\page{12g}{Adapting the slope at lengths 23 through 32}
+At these lengths we can run the same descent if we choose the initial block more carefully. A single large assigned coefficient may consume most of the slope. In that event we divide the block entry at its site by a suitable integer and multiply the slope by the same integer. We use the known divisibility of this entry to control the new block.
+
+\topic{A sufficient test for starting the descent}
+Let $S_*$ be a base slope. For each allowed scale $m$, including $1$, the table in \file{integer/plans.py} specifies $(\nu,s,g,d,100\eta)$. A successful choice gives $S=mS_*\le M$ and at most $b=\pi-\nu$ assigned sites. The parameters $s,g,d,\eta$ have their meanings in Sections~12b--12d. We now take $L_0=128$ and $U=1660$ in Section~12e.
+
+Use $(\lambda,Q)=(61/100,83/200)$, except that length 25 uses $(4/5,43/100)$ and $(k,m)=(26,77)$ uses $(43/100,83/200)$. We need
+\[
+ \lambda S\le R\le S,\qquad QKR\le B\le(1-Q)KR .
+\]
+Set $\ell=1+\floor{\log_2 M}$ and
+\[
+ E_*=\floor{\sqrt M}+\pi\,2^{\ceil{\ell/3}}+k+2U .
+\]
+As before, assigned coefficients have product dividing $M$. The second largest is at most $\sqrt M$ and the third largest at most $M^{1/3}$, when present. Thus $E_*$ bounds the total baseline mass apart from one largest assigned coefficient. It includes ordinary ones and the virtual mass of the reserved pairs.
+
+Suppose a largest assigned coefficient lies at $i$ and is at most $c$. If $|n/S-r-K/2|\le e$, a sufficient test is
+\[
+ \begin{aligned}
+ S-c-E_*&\ge\lambda S,\\
+ eS+|i-K/2|c+KE_*/2&\le(1/2-Q)K(S-c-E_*).
+ \end{aligned}\tag{A}
+\]
+Indeed $B_0\le c+E_*$, and the second left side bounds
+\[
+ |B-KR/2|=\big|n-rS-KS/2-(B_1-KB_0/2)\big|.
+\]
+All accepted choices have $e<K/2$. Thus $n\ge k!$ and $S\le M$ give $r\ge1$.
+
+\page{12h}{Which primes can be assigned to a site?}
+First use $S=S_*$ and $r$ nearest $n/S_*-K/2$. Assign primes as in Lemma~3, breaking ties toward the midpoint of the block. Take a largest assigned coefficient at $i$ and write $y=r+i$.
+
+For a prime $p<k$, write $H_p=p^a$ for its highest power at most $k$. We record an interval containing $v_p(y)$. The intervals, indexed by $u=0,\ldots,t_p$, are
+\[
+ [0,a-1],\qquad \{a+u-1\}\quad(1\le u<t_p),\qquad
+ [a+t_p-1,\infty).
+\]
+Take $t_p=1$ except that for $k\le25$ and $p\le11$ take $t_p=2$, with $t_2=6$ at length 23.
+
+A prime assigned to $i$ requires $u>0$. If the interval is the singleton $\{a\}$ and $|2i-K|>H_p$, it cannot be assigned there. Moving by $H_p$ toward the midpoint yields another multiple inside the block strictly nearer the midpoint. Let $I_i$ contain the primes left by these tests. Write
+\[
+                C(j,I)=\prod_{p\in I}p^{v_p(A_j)}.
+\]
+We try (A) with $c=C(i,I_i)$ and $e=1/2$. The row for $m=1$ has $\nu=0$.
+
+\topic{Changing the block}
+On failure, choose a listed $m>1$ dividing the product of $p$ raised to the lower endpoints of the recorded intervals. Thus $m\mid y$. Take $S=mS_*$ and put $y/m$ at a site $j_0$, so the new start is $r'=y/m-j_0$. Then
+\[
+ |n/S-r'-K/2|\le
+ e_m=\frac{|(2j_0-K)m+K-2i|+1}{2m}.
+\]
+This follows by substituting $n/S_*=r+K/2+\epsilon$ with $|\epsilon|\le1/2$. Try $j_0$ nearest $K/2+(i-K/2)/m$ and its two neighbors, discarding indices outside $[0,K]$ and choices with $e_m\ge K/2$.
+
+Assign primes anew, this time breaking ties against $j_0$ whenever possible. For each $p$ subtract $v_p(m)$ from the two recorded endpoints to obtain an interval $[l,h]$ for $v_p(y/m)$, where $h$ may be infinite. We need upper bounds on the cost at every site, as the largest coefficient may have moved.
+
+\page{12i}{Testing the new block and finishing the proof}
+Let $F=\max(j_0,K-j_0)$. The following rules give a set $I_j$ of possible primes at each site $j$.
+
+\emphlead{Forced assignments.}
+If $l>a$, or $l=a$ and $H_p>F$, the site $j_0$ is the unique multiple of $p^l$ in the block. Force $p$ there. If $f$ primes are forced, we can certify the requested saving whenever $\nu\le\max(0,f-1)$.
+
+\emphlead{Other assignments.}
+Allow $p$ at $j_0$ only if $h>a$, or $h=a$ and $H_p>F$. Indeed a maximizing site must be divisible by $H_p$, and a second such multiple defeats a tie at $j_0$. For $j\ne j_0$ require $p^l\mid j-j_0$, and if $h<a$ require $p^{h+1}\nmid j-j_0$. The first follows since $l\le a$ and both entries are divisible by $p^l$. In the excluded case adding $j-j_0$ to $y/m$ leaves its valuation below $a$.
+
+Check (A) at every $j$ in place of $i$ with $c=C(j,I_j)$ and $e=e_m$. This guarantees the bound at a largest assigned site. The following counts include every original index and every interval vector, including the unbounded intervals. The last column counts those needing a scale other than one.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $S_*$ & Scales & Cases & Rescaled\\
+\midrule
+23 & $2^{40}$ & 18 & 104\,328 & 35\,740\\
+24 & $2^{44}$ & 23 & 93\,312 & 19\,696\\
+25 & $2^{50}$ & 16 & 97\,200 & 17\,572\\
+26 & $2^{56}$ & 8 & 13\,312 & 1\,534\\
+27 & $1\,630\,477\,228\,166\,597\,888$ & 9 & 13\,824 & 1\,288\\
+28 & $2^{66}$ & 8 & 14\,336 & 1\,026\\
+29 & $2^{71}$ & 6 & 14\,848 & 872\\
+30 & $2^{79}$ & 5 & 30\,720 & 864\\
+31 & $2^{80}$ & 7 & 31\,744 & 1\,358\\
+32 & $2^{87}$ & 3 & 65\,536 & 1\,702\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $b$ in place of $\pi$ in the site counts and position bounds of Sections~12b--12e, including $D_*=2(H-s-b-1)$. Use $F_i=\lcm(G,A_i)$ everywhere. The program \file{integer/verify.py} checks coverage, 94 divisor profiles and all 103 descents. The two four-site programs of Section~12f, with $G$ at length 23, $128\le a,b\le1660$ and $2\le D\le30$, find $4\,738\,218$ initial misses. All are resolved with $|j|\le5$.
+
+\page{13}{Proof summary and verification}
+\emphlead{Conclusion.}
+Section~1 supplies the lower bound, the interval through $k!$ and the inequality needed for Sun's original threshold. The prior proofs and the finite covers in Sections~3 and 4 handle the small lengths in Theorem~1. Sections~5--11 handle $k\ge50$, and Section~12 handles the remaining lengths from 23 to 49. In the latter two ranges the construction applies to an arbitrary $n\ge k!$. None of the assertions about infinite intervals is an extrapolation from sampled sums.\hfill$\square$
+
+\topic{Verification files}
+From the root of the companion archive, \file{bash run\_all.sh} replays the main arithmetic checks in a fresh temporary directory. Sections~3--4 and 12 are split into smaller parts for separate review. The independent replays are described on the next page.
+
+Keep Python assertions enabled. The main components can also be run separately.
+\begin{itemize}
+ \setlength{\itemsep}{3pt}
+ \item \file{small/} contains the input tables and replay programs. Its README gives separate commands and parameters by length. The replays check that the represented ranges cover every required residue. They also check the starting thresholds.
+ \item \file{kernel/SunTen.lean} and \file{kernel/SunEleven.lean} prove the exact equivalences at ten and eleven in Lean 4.33.1 with Mathlib. The printed axioms are propositional extensionality, classical choice and quotient soundness. Each includes the lower bound and factorial interval. The companion \file{kernel/FreeLCM.lean} proves Proposition~5, including the bound in Lemma~4 in its gcd form.
+ \item In both \file{intermediate/} and \file{integer/}, run \file{python3 verify.py}. Compile \file{direct.cpp} separately with a C++17 compiler for the second four-site check. Example witnesses provide a separate diagnostic.
+ \item In \file{tail/}, run \file{python3 check.py} followed by \file{python3 check\_large.py}. The optional C++ implementation replaces only the cyclic-gap calculation. The two implementations share the parameter checks.
+\end{itemize}
+
+\topic{Scope and attribution}
+The full theorem is computer-assisted mathematics. Only the identified formal results have Lean proofs in this archive. The general result depends on the mathematical arguments as well as the arithmetic programs. The companion tool \file{construct.py} produces a tuple for individual sums at lengths from 3 to 8192 and checks its sum and lcm. These examples can be examined independently of the universal argument.
+
+S. Patterson directed this project. OpenAI Codex developed the arguments and software, performed the computational checks and prepared this text. Separate model runs supplied additional constructions and cross-checks. These checks share tools and assumptions. Independent mathematical review is welcome, especially of the coverage tables and of the passage from the divisor bounds to actual multipliers.
+
+\page{13b}{How to audit the proof}
+\emphlead{Fixed lengths.}
+The directory \file{review-small/} implements a second arithmetic check at all lengths through 22. It reads the small-length choices but does not read the original success logs. At lengths 14 through 22 it verifies the moment calculations and tracks uncovered intervals in a different way. The interval counts need not agree during the calculation. The criterion for success is an empty final list in both implementations.
+
+\emphlead{Unbounded lengths.}
+The directory \file{referee/} reconstructs the numerical estimates from the same parameter choices. It uses prime-power counts for the capacities, a different enumeration of the gaps between divisors and a direct search for four divisors in the last correction. It also tests the large-length schedules and the numerical estimates in the uniform argument. Both replays rely on the mathematical implications proved in the text. Examples of actual sums and least common multiples are additional diagnostics.
+
+\topic{What is still needed in Lean}
+The corrected formulation is \href{https://lefttosolve.com/p/mo-507228-c2}{\texttt{mo-507228-c2}} at Left to Solve. Our proposed formal reduction separates the verified short-length statements from two remaining arithmetic tasks. We spell these out because a proof of the implication from these tasks to the original assertion does not itself discharge them.
+
+\emphlead{A common period for each length from 12 through 22.}
+For a given $k$ choose a positive $T$. For every residue $z$ modulo $T$, supply a row of the form in Section~3 with $c_i\mid A_i$, $d_i\mid c_i$, $S\le M$, $PS\mid T$ and $z\equiv SR+Z\bmod PS$. The arithmetic checks establish this by constructing covered sets. In Lean the soundness of these set calculations and their exhaustive coverage still have to be proved.
+
+\emphlead{The two moment equations at every length from 23 onwards.}
+For each $k$ use Section~2 with $A=C=L_1$. On its finite window exhibit $r,c_i$ satisfying $Sr+Z=n$, $S\le M$ and the prime assignments in Lemma~3. We may use divisors of $A_i$ everywhere, and of $\lcm(G,A_i)$ at sites that can be left free. From length 50 the full divisors of $D_i$ are allowed. The manuscript constructs such witnesses for every $n\ge k!$. The rounding lemmas below handle individual pairs. A complete formalization still needs the choice of parameters and positions, gap estimates, finite computations and their assembly into a schedule.
+
+A separate project reduction, \ppr{402052} by \gitname{bigdegenenergy}, also isolates a large-length tail. Its hypotheses include the unrestricted tail above the factorial band for $k\ge11$. Here the two remaining tasks ask for arithmetic data with specified divisibility and moment conditions.
+
+\page{13c}{Additional formal checks of the construction}
+The files below are supplementary Lean proofs in the \file{kernel/} directory. Each result concerns a particular mathematical implication or a finite list of explicit parameters. None assumes that Sun's question has an affirmative answer. The proposed project reduction does not import these files.
+
+\topic{Approximation by actual divisors}
+\file{DivisorNets.lean} works with rational inputs $z=n/q$. The proposition $\operatorname{Cover}(X,V,W,D)$ means that whenever $q>0$ and $Vq\le n$, $Xn\le Wq$, some positive divisor $a$ of $D$ gives
+\[
+                 aq\le n,\qquad Xn\le (X+1)aq .
+\]
+The file proves the ratio test, the extension of a cyclic net by successive doublings and smooth factors, and the reciprocal rule. The ratio proof even reaches $(1+1/X)D/V$. Its basic step joins two scaled copies of the old interval. These rational inputs suffice because the interpolation points in Section~8 are rational.
+
+\topic{One complete rounding step}
+\file{SunDescent.lean} takes the two ideal-increment inequalities and the two local divisor covers as inputs. It proves existence of the ideal increments, applies the covers to obtain positive integer divisors, and bounds the new mass and moment simultaneously. With $A'=\floor{fA/X}$ and $L\ge\max(|p-c|,|q'-c|)$, it yields
+\[
+      A'\le 2R',\qquad R'\le A',\qquad f\,|B'-cR'|\le LR'.
+\]
+This version of the invariant avoids division by $R'$.
+
+\topic{The last two corrections}
+\file{SunDigits.lean} proves the mixed-radix argument. For each remaining mass $R$ with zero last digit it supplies an offset $0\le Y\le kR$ and all moment increments from $Y$ to $Y+T-1$. The stopping condition gives the required increment $\floor{T/2}+B$. Its witnesses are positive divisors of $G$ at every reserved position. The file treats the positions as a list of pairs. Their disjointness in the original block is a separate requirement.
+
+\topic{Ratio ladders}
+\file{DyadicNets.lean} checks the three finite ladders in Section~11, including the divisibility and size tests. For $K=4096,8192,16384$ respectively, decreasing lists of $282,297,311$ positive integers at most $\floor{(K-1)/2}$ give subproducts of that factorial containing the necessary factors. The Lean kernel verifies these lists. The file \file{UnboundedNets.lean} checks MacLeod's polynomial identity and proves the iteration for any number of levels given the individual ratio bounds. It does not verify all the factorial estimates for arbitrary length.
+
+\page{14}{Sources and earlier work}
+\begingroup
+\small
+\renewcommand{\refname}{}
+\makeatletter
+\renewcommand\section{\@ifstar{\@gobble}{\@gobble}}
+\makeatother
+\begin{thebibliography}{12}
+\setlength{\itemsep}{5pt}
+\bibitem{sun} Zhi-Wei Sun. \href{https://mathoverflow.net/questions/507228}{MathOverflow question 507228}, 20 January 2026. See also the \href{https://lefttosolve.com/p/mo-507228-c2}{corrected Left to Solve formulation} and \ppr{399718}.
+
+\bibitem{jiao} Yizhi Jiao. \ppr{130710}. The prime-power minimum, finite initial range, progression method and early lengths.
+
+\bibitem{ash} Sunidhi Ashtekar. \ppr{221809}. Mixed-radix constructions. See also note 3322742 on the \board{mo-507228-c2} board.
+
+\bibitem{ashkap} Sunidhi Ashtekar and Sarvesh Kapre. \href{https://sarveshkapre.com/papers/joint-lcm-interval/paper.pdf}{\emph{Long intervals of sums with a consecutive-product least common multiple}}, 7 December 2026. The paper gives a long finite interval for large $k$.
+
+\bibitem{dzako} \gitname{dzako}. \ppr{299883}. Archived factorial-interval proof and cases eight and nine using progressions and first moments.
+
+\bibitem{xup} \gitname{xup5}. \ppr{230227}. Maximal valuations, shifted windows and a report on length ten. See also notes 2378613 and 2411263 on the \board{mo-507228.R1.H1} board.
+
+\bibitem{yx} \gitname{yxchen-leo}. \ppr{303083} and notes 2736937 and 2736946 on the \board{mo-507228.R1.H1} board. The notes propose a sufficiently-large-length argument with a shifted block, a product bound on defects, dense divisors and a two-moment correction. Sections~5--12 develop explicit quantitative versions of these ideas.
+
+\bibitem{para} \gitname{para1lel}. \ppr{318012}. Proof through length nine, including the use of reflection in finite covers.
+
+\bibitem{fal} \gitname{Falcury}. \ppr{300515} and notes 2706733 and 2706811 on the \board{mo-507228.R2.H1} board. Computational report at ten with period $76\,204\,800$.
+
+\bibitem{moussan} \gitname{moussan}. \ppr{343151}. Initial intervals and covers using several strides.
+
+\bibitem{mac} Allan J. MacLeod. \href{https://hrcak.srce.hr/file/244655}{On Crussol's method for $\sum_{i=1}^4 X_i^n=\sum_{i=1}^4 Y_i^n$, $n=2,4,6$}. \emph{Rad HAZU, Matemati\v{c}ke znanosti} 20 (528), 2016, 19--26. See Table~3, p.~25.
+\end{thebibliography}
+\endgroup
+Project references link to the public \href{https://github.com/lefttosolve2/open-math-agents}{Left to Solve repository}. A computational report, a proposed argument and a kernel-checked proof carry different evidentiary weight. The source review is incomplete and makes no claim of priority.
+\end{document}

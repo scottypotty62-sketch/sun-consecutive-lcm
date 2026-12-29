@@ -1,0 +1,2 @@
+'SunAdjust18.beginSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust18.rationalBlock' depends on axioms: [propext, Classical.choice, Quot.sound]

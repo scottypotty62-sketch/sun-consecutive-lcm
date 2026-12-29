@@ -1,0 +1,2 @@
+'SunPack.test23' depends on axioms: [propext]
+'SunPack.test32' depends on axioms: [propext]

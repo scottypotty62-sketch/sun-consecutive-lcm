@@ -1,0 +1,2 @@
+'SunTerminal.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTerminal.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

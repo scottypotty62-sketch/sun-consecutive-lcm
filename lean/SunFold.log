@@ -1,0 +1,3 @@
+'SunTail.modulus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.tax_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

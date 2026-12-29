@@ -1,0 +1,3 @@
+'SunAfter13.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAfter13.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAfter13.using_covers' depends on axioms: [propext, Classical.choice, Quot.sound]

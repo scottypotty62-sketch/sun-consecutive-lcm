@@ -1,0 +1,3 @@
+'SunProgress.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunProgress.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunProgress.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+197 routes, 1950 ordinary rows, 12686 direct interval checks against profile.out
+Length 17 30 jobs, 46 variants, 186 rows, 1763 direct interval checks against extras.out
+Length 18 20 jobs, 102 variants, 420 rows, 3186 direct interval checks against extras.out
+Length 19 23 routes, 108 rows, 1086 direct interval checks against extras.out
+Length 20 16 routes, 69 rows, 660 direct interval checks against extras.out
+Length 21 29 routes, 146 rows, 1295 direct interval checks against extras.out
+Length 22 27 routes, 143 rows, 1192 direct interval checks against extras.out

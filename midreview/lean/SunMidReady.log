@@ -1,0 +1,2 @@
+'SunMiddle.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunMiddle.applySchedule' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'SunExact.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.by_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Sun17Criterion.chooseHighBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun17Criterion.highLayout' depends on axioms: [propext, Classical.choice, Quot.sound]

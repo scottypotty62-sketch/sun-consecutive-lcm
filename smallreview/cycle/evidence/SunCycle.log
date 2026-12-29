@@ -1,0 +1,3 @@
+'SunCycle.verify' depends on axioms: [propext, Quot.sound]
+'SunCycle.Base.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCycle.Base.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SunNets.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunNets.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunNets.reciprocal' depends on axioms: [propext, Quot.sound]

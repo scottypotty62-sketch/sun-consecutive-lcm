@@ -1,0 +1,1 @@
+'SunProfile.arch47_0_0' depends on axioms: [propext, Quot.sound]

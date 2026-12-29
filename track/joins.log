@@ -1,0 +1,40 @@
+2026-12-29T14:30:46Z start SunJoin25
+sec=11.39 rss=2082096
+'SunAdjust.at25' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:30:57Z PASS SunJoin25
+2026-12-29T14:30:58Z start SunJoin26
+sec=21.36 rss=2079724
+'SunAdjust.at26' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:31:20Z PASS SunJoin26
+2026-12-29T14:31:20Z start SunJoin27
+sec=19.90 rss=2080736
+'SunAdjust.at27' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:31:40Z PASS SunJoin27
+2026-12-29T14:31:40Z start SunJoin29
+sec=13.64 rss=2080444
+'SunAdjust.at29' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:31:55Z PASS SunJoin29
+2026-12-29T14:31:55Z start SunJoin24
+sec=13.81 rss=2082968
+'SunAdjust.at24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:32:09Z PASS SunJoin24
+2026-12-29T14:32:10Z start SunJoin28
+sec=22.64 rss=2081608
+'SunAdjust.at28' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:32:33Z PASS SunJoin28
+2026-12-29T14:32:33Z start SunJoin30
+sec=26.55 rss=2081364
+'SunAdjust.at30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:33:01Z PASS SunJoin30
+2026-12-29T14:38:07Z start SunJoin31
+sec=27.52 rss=2053956
+'SunAdjust.at31' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:38:35Z PASS SunJoin31
+2026-12-29T14:40:11Z start SunJoin32
+sec=19.56 rss=2053840
+'SunAdjust.at32' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:40:32Z PASS SunJoin32
+2026-12-29T14:42:56Z start SunJoin23
+sec=3.21 rss=2058572
+'SunAdjust.at23' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:43:00Z PASS SunJoin23

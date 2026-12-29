@@ -1,0 +1,54 @@
+k=11 S=32400 P=60, total classes=1944000
+r= 1, minimum sum= 645, pairs=39383630, new=562548, remaining=1381452
+r= 7, minimum sum=2804, pairs=36776817, new=362528, remaining=1018924
+r=13, minimum sum=1761, pairs=33374180, new=399454, remaining=619470
+r=19, minimum sum=6112, pairs=40370159, new=327956, remaining=291514
+r=25, minimum sum=1165, pairs=34525721, new=176093, remaining=115421
+r=55, minimum sum=16684, pairs=49002275, new=83007, remaining=32414
+r=17, minimum sum=8387, pairs=51820024, new=    2, remaining=32412
+r= 9, minimum sum=7599, pairs=27966714, new=    0, remaining=32412
+r= 4, minimum sum=18188, pairs=101420615, new=    0, remaining=32412
+r= 6, minimum sum=10658, pairs=20124826, new=    0, remaining=32412
+r= 8, minimum sum=9170, pairs=18937448, new=    0, remaining=32412
+r= 5, minimum sum=21263, pairs=78529568, new=    0, remaining=32412
+r=18, minimum sum=15582, pairs=25107027, new=    0, remaining=32412
+r=16, minimum sum=18696, pairs=89906080, new=    0, remaining=32412
+r=21, minimum sum=9735, pairs=50337676, new=    0, remaining=32412
+r=22, minimum sum=18436, pairs=94713971, new=    0, remaining=32412
+r=54, minimum sum=22238, pairs=17261670, new=30662, remaining=1750
+r=53, minimum sum=31683, pairs=1485403, new=    0, remaining=1750
+TRIAL 0 left=1750
+r= 1, minimum sum= 645, pairs=36523398, new= 1708, remaining=42
+r= 7, minimum sum=2804, pairs=34077961, new=    0, remaining=42
+r=13, minimum sum=1761, pairs=34774046, new=    0, remaining=42
+r=19, minimum sum=6112, pairs=43833807, new=    0, remaining=42
+r=25, minimum sum=1165, pairs=38173120, new=    0, remaining=42
+r=55, minimum sum=16684, pairs=42156477, new=    0, remaining=42
+r=17, minimum sum=8387, pairs=50354564, new=    0, remaining=42
+r= 9, minimum sum=7599, pairs=24041237, new=    0, remaining=42
+r= 4, minimum sum=18188, pairs=101263061, new=    0, remaining=42
+r= 6, minimum sum=10658, pairs=19196178, new=    0, remaining=42
+r= 8, minimum sum=9170, pairs=21039917, new=    0, remaining=42
+r= 5, minimum sum=21263, pairs=78529568, new=    0, remaining=42
+r=18, minimum sum=15582, pairs=25107027, new=    0, remaining=42
+r=16, minimum sum=18696, pairs=87286243, new=    0, remaining=42
+r=21, minimum sum=9735, pairs=51043707, new=    0, remaining=42
+r=22, minimum sum=18436, pairs=98789315, new=    0, remaining=42
+r=54, minimum sum=22238, pairs=17261670, new=    0, remaining=42
+r=53, minimum sum=31683, pairs=1485403, new=    0, remaining=42
+TRIAL 1 left=42
+r= 1, minimum sum= 645, pairs=39978465, new=   22, remaining=20
+TRIAL 2 left=20
+r= 1, minimum sum= 645, pairs=40955195, new=   10, remaining=10
+TRIAL 3 left=10
+r= 1, minimum sum= 645, pairs=38251822, new=    4, remaining=6
+TRIAL 4 left=6
+r= 1, minimum sum= 645, pairs=42095985, new=    4, remaining=2
+TRIAL 5 left=2
+r= 1, minimum sum= 645, pairs=43834454, new=    0, remaining=2
+TRIAL 6 left=2
+r= 1, minimum sum= 645, pairs=38478733, new=    0, remaining=2
+TRIAL 7 left=2
+r= 1, minimum sum= 645, pairs=42825140, new=    2, remaining=0
+TRIAL 8 left=0
+total pairs=1902400297, remaining=0, peak RSS (KiB)=85080

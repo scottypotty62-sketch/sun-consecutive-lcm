@@ -1,0 +1,31 @@
+Tue Dec 29 13:41:17 UTC 2026
+23 18 plans 101 steps 6662 profile bins 10 moduli closest 16 515 556 max X 469
+24 23 plans 126 steps 7395 profile bins 8 moduli closest 24 264 266 max X 917
+25 16 plans 100 steps 8310 profile bins 12 moduli closest 85 322 382 max X 1161
+26 8 plans 50 steps 3977 profile bins 11 moduli closest 77 244 244 max X 1463
+27 9 plans 65 steps 5307 profile bins 12 moduli closest 2 114 117 max X 1536
+28 8 plans 60 steps 3849 profile bins 9 moduli closest 1 207 226 max X 2273
+29 6 plans 49 steps 4383 profile bins 13 moduli closest 9 429 437 max X 2275
+30 5 plans 41 steps 3487 profile bins 12 moduli closest 1 199 211 max X 4326
+31 7 plans 56 steps 6724 profile bins 16 moduli closest 6 408 408 max X 5075
+32 3 plans 24 steps 2271 profile bins 13 moduli closest 1 170 197 max X 8727
+33 10 plans 90 steps 8613 profile bins 13 moduli closest 1 64 300 max X 11915
+34 8 plans 72 steps 7993 profile bins 15 moduli closest 1 302 436 max X 14105
+35 8 plans 80 steps 744 profile bins 1 moduli closest 1 152 282 max X 17913
+36 8 plans 80 steps 715 profile bins 1 moduli closest 1 350 411 max X 19058
+37 7 plans 71 steps 6228 profile bins 18 moduli closest 2 181 400 max X 24718
+38 7 plans 77 steps 626 profile bins 1 moduli closest 1 246 389 max X 35786
+39 7 plans 77 steps 613 profile bins 1 moduli closest 1 298 378 max X 53239
+40 7 plans 78 steps 614 profile bins 1 moduli closest 2 251 492 max X 54976
+41 9 plans 105 steps 969 profile bins 1 moduli closest 7 392 480 max X 54896
+42 7 plans 74 steps 604 profile bins 1 moduli closest 5 466 468 max X 143582
+43 7 plans 82 steps 679 profile bins 1 moduli closest 6 353 457 max X 142773
+44 7 plans 74 steps 615 profile bins 1 moduli closest 5 407 446 max X 315698
+45 7 plans 74 steps 608 profile bins 1 moduli closest 5 425 436 max X 404384
+46 7 plans 79 steps 644 profile bins 1 moduli closest 3 358 533 max X 407979
+47 8 plans 99 steps 925 profile bins 1 moduli closest 4 366 521 max X 407979
+48 7 plans 80 steps 661 profile bins 1 moduli closest 4 474 510 max X 604983
+49 7 plans 82 steps 696 profile bins 1 moduli closest 6 435 500 max X 714798
+Checked 231 plans 2046 steps 84912 dyadic bounds 11662 distinct gaps 148 available profiles
+Pending modulus tables 0
+All supplied profile bounds held.

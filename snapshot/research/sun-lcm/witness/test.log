@@ -1,0 +1,22 @@
+Invalid inputs rejected
+length 3 passed 16 sums
+length 4 passed 32 sums
+length 5 passed 3 sums
+length 6 passed 3 sums
+length 7 passed 3 sums
+length 8 passed 3 sums
+length 9 passed 3 sums
+length 10 passed 3 sums
+length 11 passed 3 sums
+length 12 passed 3 sums
+length 13 passed 3 sums
+length 14 passed 3 sums
+length 15 passed 3 sums
+length 16 passed 3 sums
+length 17 passed 3 sums
+length 18 passed 3 sums
+length 19 passed 3 sums
+length 20 passed 3 sums
+length 21 passed 3 sums
+length 22 passed 3 sums
+PASS 102 positive sums with direct LCM checks

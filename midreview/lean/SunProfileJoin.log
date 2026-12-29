@@ -1,0 +1,2 @@
+'SunProfile.one' depends on axioms: [propext, Quot.sound]
+'SunProfile.join' depends on axioms: [propext, Quot.sound]

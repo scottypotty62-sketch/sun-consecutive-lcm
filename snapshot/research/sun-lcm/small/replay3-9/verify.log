@@ -1,0 +1,10 @@
+Direct check 3 6 through 19 r at most 2
+k 3 minimum 6 P 12 C 120 tail from 20 all 1440 residues covered
+Direct check 4 13 through 53 r at most 1
+k 4 minimum 13 P 12 C 72 tail from 54 all 864 residues covered
+k 5 minimum 18 P 12 C 240 tail from 96 all 2880 residues covered
+k 6 minimum 33 P 60 C 60 tail from 300 all 3600 residues covered
+k 7 minimum 40 P 60 C 120 tail from 720 all 7200 residues covered
+k 8 minimum 153 P 120 C 720 tail from 5040 all 86400 residues covered
+k 9 minimum 226 P 60 C 1575 tail from 12600 all 94500 residues covered
+PASS 3 through 9

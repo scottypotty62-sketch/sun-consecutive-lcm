@@ -1,0 +1,3 @@
+'SunLong.Scale.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.mass_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

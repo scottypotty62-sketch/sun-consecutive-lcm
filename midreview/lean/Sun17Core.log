@@ -1,0 +1,8 @@
+'SunShift17.certified17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.mark' depends on axioms: [propext, Quot.sound]
+'SunShift17.shared17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.supply17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.shift17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.row17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunShift17.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+archive Sun_LCM_CP10_2026-12-29.zip 8b4da8a633c8557ed13d12fdfcd3e6ce324fc7946be12480816fc190dfe71ec5
+target SunResolution modules 1743 generated 203
+matched all imported project sources to the manifest and registries
+'SunResolution.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunResolution.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying SunResolution
+
+PASS isolated root recompile and replay using existing compiled imports

@@ -1,0 +1,3 @@
+'SunDefects.cap_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDefects.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDefects.product' depends on axioms: [propext, Classical.choice, Quot.sound]

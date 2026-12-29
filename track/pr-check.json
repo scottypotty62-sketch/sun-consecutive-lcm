@@ -1,0 +1,23 @@
+[
+  {
+    "path": "reductions/mo-507228-c2.R2.lean",
+    "ref": "b2f9063a0ecc4f9a0e223f58d7f33dd7058d14f1",
+    "local": "b1e6cde8fb8afb79342f00b9a96b3c3434f376fa",
+    "actual": "b1e6cde8fb8afb79342f00b9a96b3c3434f376fa",
+    "match": true
+  },
+  {
+    "path": "proofs/mo-507228-c2.R2.H1.lean",
+    "ref": "b2f9063a0ecc4f9a0e223f58d7f33dd7058d14f1",
+    "local": "e5468d985efb95536a24046497f63d5b36761ac7",
+    "actual": "e5468d985efb95536a24046497f63d5b36761ac7",
+    "match": true
+  },
+  {
+    "path": "proofs/mo-507228-c2.R2.H2.lean",
+    "ref": "b2f9063a0ecc4f9a0e223f58d7f33dd7058d14f1",
+    "local": "49513bc88dd2477c26cee16b0c5d9399ee7ba200",
+    "actual": "49513bc88dd2477c26cee16b0c5d9399ee7ba200",
+    "match": true
+  }
+]

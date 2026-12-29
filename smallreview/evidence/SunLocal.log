@@ -1,0 +1,4 @@
+'SunLocal.Full.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLocal.Full.stripe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLocal.blocksOfChecks' depends on axioms: [propext, Quot.sound]
+'SunLocal.Plane.step' depends on axioms: [propext, Classical.choice, Quot.sound]

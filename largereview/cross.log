@@ -1,0 +1,12 @@
+cyclic 72 rows, 50401681 mantissas, 7318861 nonempty buckets
+through 50, paths 5, steps 63
+through 512, paths 2315, steps 151621
+through 1024, paths 4875, steps 541921
+through 1536, paths 7435, steps 1222104
+through 2048, paths 9995, steps 2213346
+through 2560, paths 12555, steps 3530185
+through 3072, paths 15115, steps 5181806
+through 3584, paths 17675, steps 7176642
+through 4095, paths 20230, steps 9516925
+Verified 20230 paths and 9516925 transitions. Longest 985 at k=4093 and d=1.
+Rank improvement used 446966 times. Checked 72118 net divisibilities.

@@ -1,0 +1,2 @@
+'SunMid.hold' depends on axioms: [propext]
+'SunMid.inner_step' depends on axioms: [propext, Quot.sound]

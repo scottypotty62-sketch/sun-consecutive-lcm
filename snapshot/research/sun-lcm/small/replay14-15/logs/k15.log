@@ -1,0 +1,31 @@
+Powers [2048, 729, 125, 49, 11, 13]
+Last divisors [16, 675, 64800, 7783776, 583783200, 13621608000, 130767436800, 435891456000, 653837184000]
+Minimum 2984 initial interval ends 1234709320242 tail starts 423360000
+Rows 20 total intervals 14856 CPU 0.62
+Rows 40 total intervals 29580 CPU 1.38
+Rows 60 total intervals 41056 CPU 2.15
+Rows 80 total intervals 49206 CPU 2.85
+Rows 100 total intervals 57886 CPU 3.58
+Rows 120 total intervals 66834 CPU 4.21
+Rows 140 total intervals 78676 CPU 5.07
+Rows 160 total intervals 84868 CPU 6.2
+Rows 180 total intervals 94948 CPU 7.33
+Rows 200 total intervals 115940 CPU 8.2
+Rows 220 total intervals 139440 CPU 8.96
+Rows 240 total intervals 149898 CPU 9.94
+Rows 260 total intervals 176988 CPU 10.81
+Rows 280 total intervals 196866 CPU 11.76
+Rows 300 total intervals 215868 CPU 12.62
+Rows 320 total intervals 242012 CPU 13.5
+Rows 340 total intervals 261434 CPU 14.63
+Rows 360 total intervals 291978 CPU 15.38
+Rows 380 total intervals 318730 CPU 16.13
+Rows 400 total intervals 358740 CPU 17.12
+Rows 420 total intervals 410054 CPU 17.94
+Rows 440 total intervals 451236 CPU 18.75
+Rows 460 total intervals 493660 CPU 19.41
+Rows 480 total intervals 517654 CPU 20.98
+Rows 500 total intervals 554686 CPU 23.0
+Rows 520 total intervals 567570 CPU 24.44
+Rows 521 total intervals 568242 CPU 24.52
+All 25401600000 residues covered for k = 15 using 521 rows

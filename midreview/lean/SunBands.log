@@ -1,0 +1,2 @@
+'SunAffine.Chain.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAffine.Bands.net' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+Length 22 row 7407 Q 4641 selected blocks 1 of 5678 moments 4641
+Scale 1 sum excess 563 last bits 182 states 155 transitions 336
+Scale 91 sum excess 87 last bits 50 states 21 transitions 69
+Scale 4641 sum excess 337 last bits 1 states 5 transitions 5
+Rectangles [1, 1] source bytes 13757 CPU 0.45

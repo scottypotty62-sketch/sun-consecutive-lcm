@@ -1,0 +1,2 @@
+'SunMiddle.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.build18' depends on axioms: [propext, Classical.choice, Quot.sound]

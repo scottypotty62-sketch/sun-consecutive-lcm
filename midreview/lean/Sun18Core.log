@@ -1,0 +1,7 @@
+'SunAt18.certified18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.mark' depends on axioms: [propext, Quot.sound]
+'SunAt18.shared18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.supply18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.row18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt18.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

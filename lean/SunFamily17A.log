@@ -1,0 +1,2 @@
+'SunAdjust17A.safe17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust17A.branch' depends on axioms: [propext, Classical.choice, Quot.sound]

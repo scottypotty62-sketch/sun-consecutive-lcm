@@ -1,0 +1,2 @@
+'SunCost17.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCost17.centeredAll' depends on axioms: [propext, Classical.choice, Quot.sound]

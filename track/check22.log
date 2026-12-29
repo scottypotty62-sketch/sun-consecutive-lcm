@@ -1,0 +1,84 @@
+2026-12-29T14:38:43Z start SunFamily22
+sec=5.78 rss=2052632
+'SunAdjust22.safe22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:38:50Z PASS SunFamily22
+2026-12-29T14:38:50Z start SunBranch22_0_1
+sec=54.55 rss=2983816
+'SunAdjust22.checked22_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:39:45Z PASS SunBranch22_0_1
+2026-12-29T14:39:45Z start SunBranch22_1_2
+sec=48.74 rss=2877524
+'SunAdjust22.checked22_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:40:34Z PASS SunBranch22_1_2
+2026-12-29T14:40:34Z start SunBranch22_2_3
+sec=29.35 rss=2730676
+'SunAdjust22.checked22_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:41:04Z PASS SunBranch22_2_3
+2026-12-29T14:41:04Z start SunBranch22_3_4
+sec=44.41 rss=2520544
+'SunAdjust22.checked22_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:41:49Z PASS SunBranch22_3_4
+2026-12-29T14:41:49Z start SunBranch22_4_5
+sec=19.74 rss=2662268
+'SunAdjust22.checked22_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:42:09Z PASS SunBranch22_4_5
+2026-12-29T14:42:09Z start SunBranch22_5_6
+sec=39.45 rss=2534940
+'SunAdjust22.checked22_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:42:49Z PASS SunBranch22_5_6
+2026-12-29T14:42:49Z start SunBranch22_6_8
+sec=29.80 rss=2653672
+'SunAdjust22.checked22_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:43:19Z PASS SunBranch22_6_8
+2026-12-29T14:43:19Z start SunBranch22_8_10
+sec=44.28 rss=2650368
+'SunAdjust22.checked22_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:44:04Z PASS SunBranch22_8_10
+2026-12-29T14:44:04Z start SunBranch22_10_11
+sec=43.83 rss=2545364
+'SunAdjust22.checked22_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:44:48Z PASS SunBranch22_10_11
+2026-12-29T14:44:48Z start SunBranch22_11_13
+sec=59.52 rss=2608596
+'SunAdjust22.checked22_11_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:45:49Z PASS SunBranch22_11_13
+2026-12-29T14:45:49Z start SunBranch22_13_15
+sec=38.66 rss=2676352
+'SunAdjust22.checked22_13_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:46:28Z PASS SunBranch22_13_15
+2026-12-29T14:46:28Z start SunBranch22_15_16
+sec=53.27 rss=2578204
+'SunAdjust22.checked22_15_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:47:23Z PASS SunBranch22_15_16
+2026-12-29T14:47:23Z start SunBranch22_16_17
+sec=29.33 rss=2534972
+'SunAdjust22.checked22_16_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:47:53Z PASS SunBranch22_16_17
+2026-12-29T14:47:53Z start SunBranch22_17_18
+sec=39.18 rss=2662200
+'SunAdjust22.checked22_17_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:48:32Z PASS SunBranch22_17_18
+2026-12-29T14:48:32Z start SunBranch22_18_19
+sec=56.93 rss=2520868
+'SunAdjust22.checked22_18_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:49:31Z PASS SunBranch22_18_19
+2026-12-29T14:49:31Z start SunBranch22_19_20
+sec=88.37 rss=2731684
+'SunAdjust22.checked22_19_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:51:01Z PASS SunBranch22_19_20
+2026-12-29T14:51:01Z start SunBranch22_20_21
+sec=63.20 rss=2877524
+'SunAdjust22.checked22_20_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:52:04Z PASS SunBranch22_20_21
+2026-12-29T14:52:04Z start SunBranch22_21_22
+sec=71.24 rss=2984272
+'SunAdjust22.checked22_21_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:53:16Z PASS SunBranch22_21_22
+2026-12-29T14:53:16Z start SunAdaptive22
+sec=22.09 rss=1989020
+'SunAdjust22.adaptive22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:53:39Z PASS SunAdaptive22
+2026-12-29T14:53:48Z start SunJoin22
+sec=16.20 rss=2006100
+'SunAdjust22.at22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:54:05Z PASS SunJoin22

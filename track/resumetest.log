@@ -1,0 +1,13 @@
+1 1743 ThirteenData
+PAUSED 1 of 1743 checked
+2 1743 ThirteenWire
+PAUSED 2 of 1743 checked
+3 1743 ThirteenRows
+PAUSED 3 of 1743 checked
+1 1 SunQuestion
+
+PASS 1 modules for SunQuestion
+
+PASS 1 modules for SunQuestion
+RuntimeError: SunQuestion changed since compilation
+PASS pause, resume, complete, reuse and modified-source rejection

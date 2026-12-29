@@ -1,0 +1,2 @@
+'SunTower.cost_bound' depends on axioms: [propext, Quot.sound]
+'SunTower.exponent_bound' depends on axioms: [propext, Quot.sound]

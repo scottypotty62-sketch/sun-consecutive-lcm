@@ -1,0 +1,2 @@
+'SunAdjust.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust.center' depends on axioms: [propext, Classical.choice, Quot.sound]

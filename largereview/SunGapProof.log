@@ -1,0 +1,2 @@
+'SunGaps.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunGaps.gather' depends on axioms: [propext, Classical.choice, Quot.sound]

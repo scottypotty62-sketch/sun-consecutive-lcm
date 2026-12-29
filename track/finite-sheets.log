@@ -1,0 +1,52 @@
+2026-12-29T13:58:28Z start SunGroup50_69
+sec=10.03 rss=2346316
+'SunTail.exact50_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:58:38Z PASS SunGroup50_69
+2026-12-29T13:58:38Z start SunGroup70_89
+sec=12.09 rss=2467616
+'SunTail.exact70_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:58:50Z PASS SunGroup70_89
+2026-12-29T13:58:50Z start SunGroup90_109
+sec=13.98 rss=2586928
+'SunTail.exact90_109' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:59:05Z PASS SunGroup90_109
+2026-12-29T13:59:05Z start SunGroup110_129
+sec=17.24 rss=2697788
+'SunTail.exact110_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:59:22Z PASS SunGroup110_129
+2026-12-29T13:59:22Z start SunGroup130_149
+sec=29.47 rss=2837476
+'SunTail.exact130_149' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:59:51Z PASS SunGroup130_149
+2026-12-29T13:59:52Z start SunGroup150_169
+sec=32.39 rss=2951348
+'SunTail.exact150_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:00:24Z PASS SunGroup150_169
+2026-12-29T14:00:24Z start SunGroup170_189
+sec=32.81 rss=3071932
+'SunTail.exact170_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:00:57Z PASS SunGroup170_189
+2026-12-29T14:00:57Z start SunGroup190_209
+sec=41.62 rss=3183952
+'SunTail.exact190_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:01:39Z PASS SunGroup190_209
+2026-12-29T14:01:39Z start SunGroup210_229
+sec=57.09 rss=3311140
+'SunTail.exact210_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:02:37Z PASS SunGroup210_229
+2026-12-29T14:02:37Z start SunGroup230_249
+sec=74.42 rss=3422448
+'SunTail.exact230_249' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:03:51Z PASS SunGroup230_249
+2026-12-29T14:03:51Z start SunGroup250_269
+sec=97.77 rss=3585908
+'SunTail.exact250_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:05:29Z PASS SunGroup250_269
+2026-12-29T14:05:29Z start SunGroup270_289
+sec=124.44 rss=3705232
+'SunTail.exact270_289' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:07:34Z PASS SunGroup270_289
+2026-12-29T14:07:34Z start SunGroup290_300
+sec=37.51 rss=3020964
+'SunTail.exact290_300' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T14:08:12Z PASS SunGroup290_300

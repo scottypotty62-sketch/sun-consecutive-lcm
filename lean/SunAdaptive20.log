@@ -1,0 +1,1 @@
+'SunAdjust20.adaptive20' depends on axioms: [propext, Classical.choice, Quot.sound]

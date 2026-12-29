@@ -1,0 +1,2 @@
+'SunTail.cap_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.radix_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

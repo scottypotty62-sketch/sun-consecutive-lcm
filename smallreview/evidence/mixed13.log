@@ -1,0 +1,19 @@
+rows 20 cpu 17.283
+rows 40 cpu 20.9888
+rows 60 cpu 21.6753
+rows 80 cpu 22.2486
+rows 100 cpu 22.792
+rows 120 cpu 23.4984
+rows 140 cpu 24.2225
+rows 160 cpu 24.7433
+rows 180 cpu 25.1979
+rows 200 cpu 31.0962
+rows 220 cpu 40.0032
+rows 240 cpu 50.011
+rows 260 cpu 51.9765
+rows 280 cpu 52.7494
+rows 300 cpu 53.795
+rows 320 cpu 54.9891
+rows 340 cpu 57.474
+k 13 period 1555200000 grids 359 products 24887 gaps 0 cpu 59.7768
+PASS 13

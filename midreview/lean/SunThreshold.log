@@ -1,0 +1,3 @@
+'SunGeo.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunGeo.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunGeo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

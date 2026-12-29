@@ -1,0 +1,39 @@
+k=10 S=7560 P=60, total classes=453600
+r= 1, minimum sum= 446, pairs=353469729, new=62299, remaining=391301
+r= 2, minimum sum= 446, pairs=211159852, new= 6645, remaining=384656
+r= 5, minimum sum=2182, pairs=219166777, new=20104, remaining=364552
+r= 6, minimum sum=4544, pairs=1181503, new=  958, remaining=363594
+r= 7, minimum sum=2767, pairs=3226353, new= 8085, remaining=355509
+r= 8, minimum sum=2791, pairs=2725650, new= 5015, remaining=350494
+r= 9, minimum sum=2408, pairs=2681598, new= 8745, remaining=341749
+r=10, minimum sum=2214, pairs=192370373, new= 5490, remaining=336259
+r=13, minimum sum=1562, pairs=273241350, new=32552, remaining=303707
+r=14, minimum sum= 794, pairs=276500417, new= 7486, remaining=296221
+r=17, minimum sum=2306, pairs=151292360, new=22113, remaining=274108
+r=18, minimum sum=3196, pairs=1819957, new=    0, remaining=274108
+r=19, minimum sum=6099, pairs=901412, new=    0, remaining=274108
+r=20, minimum sum=6099, pairs=1085324, new=    0, remaining=274108
+r=21, minimum sum=4544, pairs=1180527, new=22300, remaining=251808
+r=22, minimum sum=2406, pairs=205995447, new= 6417, remaining=245391
+r=25, minimum sum= 478, pairs=305318740, new=35306, remaining=210085
+r=26, minimum sum= 478, pairs=305318740, new= 6877, remaining=203208
+r=29, minimum sum=2406, pairs=205995447, new=18698, remaining=184510
+r=30, minimum sum=4544, pairs=1181202, new=    0, remaining=184510
+r=31, minimum sum=6099, pairs=1085324, new=10425, remaining=174085
+r=32, minimum sum=6099, pairs=901412, new= 2912, remaining=171173
+r=33, minimum sum=3196, pairs=1836660, new=10184, remaining=160989
+r=34, minimum sum=2306, pairs=151292360, new= 6091, remaining=154898
+r=37, minimum sum= 794, pairs=276500417, new=34450, remaining=120448
+r=38, minimum sum=1562, pairs=235786695, new= 1453, remaining=118995
+r=41, minimum sum=2214, pairs=192370373, new=26847, remaining=92148
+r=42, minimum sum=2408, pairs=2681598, new= 1119, remaining=91029
+r=43, minimum sum=2791, pairs=2718417, new= 6150, remaining=84879
+r=44, minimum sum=2767, pairs=3189977, new= 5724, remaining=79155
+r=45, minimum sum=4544, pairs=1181311, new=    0, remaining=79155
+r=46, minimum sum=2182, pairs=219166777, new=15312, remaining=63843
+r=49, minimum sum= 446, pairs=211159852, new=35239, remaining=28604
+r=50, minimum sum= 446, pairs=353469729, new= 6631, remaining=21973
+r=54, minimum sum=5756, pairs=715798, new=12361, remaining=9612
+r=55, minimum sum=4843, pairs=2024150, new= 7982, remaining=1630
+r=56, minimum sum=4843, pairs=2011068, new= 1630, remaining=0
+total pairs=4373904676, remaining=0, peak RSS (KiB)=59168

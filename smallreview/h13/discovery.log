@@ -1,0 +1,7 @@
+floor 1024 gaps 723123 dp 641 rows 536 slices 1784 choices 14693 replicas 73264 live 26.23M queries 0.44M highbits 677.88M cost 13.18GB CPU 7.775
+floor 256 gaps 316721 dp 1035 rows 702 slices 2227 choices 16200 replicas 83103 live 26.43M queries 0.72M highbits 917.31M cost 18.60GB CPU 9.636
+floor 64 gaps 139989 dp 1457 rows 905 slices 2810 choices 18109 replicas 93360 live 26.51M queries 1.03M highbits 1228.74M cost 25.39GB CPU 11.238
+floor 16 gaps 58811 dp 1873 rows 1101 slices 3362 choices 20362 replicas 100914 live 26.55M queries 1.33M highbits 1548.99M cost 31.80GB CPU 12.809
+floor 64 gaps 8765 dp 2101 rows 1163 slices 3541 choices 20845 replicas 104451 live 26.58M queries 1.88M highbits 1677.04M cost 34.01GB CPU 15.627
+floor 8 gaps 1098 dp 2701 rows 1380 slices 4018 choices 21748 replicas 110567 live 26.58M queries 3.45M highbits 2113.42M cost 42.54GB CPU 19.162
+floor 1 gaps 0 dp 2789 rows 1414 slices 4106 choices 22102 replicas 110982 live 26.58M queries 3.65M highbits 2401.99M cost 47.40GB CPU 20.093

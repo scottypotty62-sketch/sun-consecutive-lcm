@@ -1,0 +1,5 @@
+'SunCases.case27_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCases.case27_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCases.case27_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCases.case27_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCases.case27_77' depends on axioms: [propext, Classical.choice, Quot.sound]

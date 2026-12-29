@@ -1,0 +1,7 @@
+SunShort.lean:2184:7: warning: Variable name `hlen` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlen
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OMA.shortH1' depends on axioms: [propext, Classical.choice, Quot.sound]

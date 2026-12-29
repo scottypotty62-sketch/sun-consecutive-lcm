@@ -1,0 +1,2 @@
+'SunFree.universal_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFree.common_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

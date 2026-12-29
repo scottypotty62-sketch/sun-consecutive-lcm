@@ -1,0 +1,46 @@
+import SunAfter14
+import Sieve15Final
+import SunJoin18
+import SunJoin19
+
+/-! # Exact coverage of positive sums with a consecutive-product LCM
+
+The equality below is the full set equality, including the lower endpoint.
+There is no assumption about the product of the summands.
+-/
+namespace SunRemaining1617
+open Finset OMA.S_mo_507228_c2
+
+theorem proved {k : ℕ} (hk : 3 ≤ k) (h16 : k ≠ 16) (h17 : k ≠ 17) : SunExact.ExactAt k := by
+  by_cases e15 : k = 15
+  · subst k
+    exact SunExact.from_cover (by decide) SunFifteen.cover
+  by_cases e18 : k = 18
+  · subst k
+    exact SunAdjust18.at18
+  by_cases e19 : k = 19
+  · subst k
+    exact SunExact.from_blocks (by decide) SunAdjust19.at19
+  exact SunAfter14.proved hk (by omega)
+
+theorem formula (k : ℕ) (hk : 3 ≤ k) (h16 : k ≠ 16) (h17 : k ≠ 17) (n : ℕ) :
+    (∃ r : ℕ, 0 < r ∧ ∃ x : Fin k → ℕ,
+      (∀ i, 0 < x i) ∧ (∑ i, x i) = n ∧
+      Finset.univ.lcm x = ∏ i : Fin k, (r+i.val)) ↔
+    k + ∑ p ∈ k.factorial.primeFactors, (p ^ k.factorial.factorization p - 1) ≤ n :=
+  proved hk h16 h17 n
+
+theorem remaining (at16 : SunExact.ExactAt 16) (at17 : SunExact.ExactAt 17) : Question := by
+  apply SunAfter14.remaining
+  intro k lo hi
+  by_cases h16 : k = 16
+  · subst k
+    exact at16
+  by_cases h17 : k = 17
+  · subst k
+    exact at17
+  exact proved (by omega) h16 h17
+
+end SunRemaining1617
+#print axioms SunRemaining1617.formula
+#print axioms SunRemaining1617.remaining

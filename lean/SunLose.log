@@ -1,0 +1,2 @@
+'SunRank.loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRank.distance' depends on axioms: [propext, Classical.choice, Quot.sound]

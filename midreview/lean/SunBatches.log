@@ -1,0 +1,2 @@
+'SunPack.ofBatch' depends on axioms: [propext, Quot.sound]
+'SunPack.stitch' depends on axioms: [propext, Quot.sound]

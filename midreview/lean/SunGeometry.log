@@ -1,0 +1,2 @@
+'SunGeo.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunGeo.shift' depends on axioms: [propext, Classical.choice, Quot.sound]

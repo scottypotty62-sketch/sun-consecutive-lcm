@@ -1,0 +1,9 @@
+integer estimates through 65536 and four endpoints per block through ell=256
+4096 ell 12 radix 256 digits 183 period exponent 1464 pairs 840 budget 1065 remaining sites at least 6
+4097 ell 12 radix 256 digits 183 period exponent 1464 pairs 840 budget 1066 remaining sites at least 5
+8191 ell 12 radix 256 digits 362 period exponent 2896 pairs 1859 budget 2130 remaining sites at least 15
+8192 ell 13 radix 512 digits 322 period exponent 2898 pairs 1709 budget 2130 remaining sites at least 56
+16383 ell 13 radix 512 digits 640 period exponent 5760 pairs 3749 budget 4260 remaining sites at least 115
+16384 ell 14 radix 1024 digits 577 period exponent 5770 pairs 3468 budget 4260 remaining sites at least 179
+32767 ell 14 radix 1024 digits 1150 period exponent 11500 pairs 7549 budget 8520 remaining sites at least 362
+32768 ell 15 radix 2048 digits 1046 period exponent 11506 pairs 7025 budget 8520 remaining sites at least 467

@@ -1,0 +1,2 @@
+'SunAdjust.begin_at' depends on axioms: [propext, Quot.sound]
+'SunAdjust.change_block' depends on axioms: [propext, Classical.choice, Quot.sound]

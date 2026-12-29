@@ -1,0 +1,2 @@
+'SunRemaining15161718.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRemaining15161718.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

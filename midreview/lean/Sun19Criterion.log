@@ -1,0 +1,2 @@
+'SunMiddle.chooseBlock19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun19Criterion.layout' depends on axioms: [propext, Classical.choice, Quot.sound]

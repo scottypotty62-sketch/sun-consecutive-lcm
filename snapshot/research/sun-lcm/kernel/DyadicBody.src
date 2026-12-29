@@ -1,0 +1,86 @@
+import DivisorNets
+import Mathlib.Data.Nat.Factorial.Basic
+
+/-!
+# The three finite ratio tests in the large-length argument
+
+For Scott Patterson (@scottypotty62-sketch), with OpenAI Codex.
+Supplement to Section 11 on Zhi-Wei Sun's LCM question,
+https://mathoverflow.net/questions/507228.
+The stored integer lists are untrusted witnesses. The propositions
+are checked by the Lean kernel. The separate Python generator only
+assembles them and is not part of the proof.
+-/
+
+namespace SunDyadic
+open SunNets
+
+set_option maxRecDepth 6000
+set_option maxHeartbeats 4000000
+
+def embed : ℕ → List ℕ → Bool
+  | _, [] => true
+  | k, a :: as => decide (0 < a ∧ a ≤ k) && embed (a-1) as
+
+def volume : List ℕ → ℕ
+  | [] => 1
+  | a :: as => a * volume as
+
+theorem embeds {ds : List ℕ} {k : ℕ} (h : embed k ds = true) :
+    volume ds ∣ k.factorial := by
+  induction ds generalizing k with
+  | nil => exact one_dvd _
+  | cons a ds ih =>
+    simp only [embed, Bool.and_eq_true, decide_eq_true_eq] at h
+    have hd := Nat.mul_dvd_mul (dvd_refl a) (ih h.2)
+    rw [Nat.mul_factorial_pred (Nat.ne_of_gt h.1.1)] at hd
+    exact hd.trans (Nat.factorial_dvd_factorial h.1.2)
+
+def upper : List ℕ → ℕ
+  | [] => 1
+  | x :: ds => upper ds * (x*x)
+
+def lower : List ℕ → ℕ
+  | [] => 1
+  | x :: ds => lower ds * (x*x-1)
+
+def valid (X : ℕ) : List ℕ → Bool
+  | [] => true
+  | x :: ds => decide (0 < x*x-1 ∧
+      X*(lower ds*(x*x)) ≤ ((X+1)*upper ds)*(x*x-1)) && valid X ds
+
+theorem chain {ds : List ℕ} {X : ℕ} (h : valid X ds = true) :
+    Chain X (ds.map (fun x => (x*x,x*x-1))) (upper ds) (lower ds) := by
+  induction ds with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons x ds ih =>
+    simp only [valid, Bool.and_eq_true, decide_eq_true_eq] at h
+    exact ⟨_,_,ih h.2,h.1.1,Nat.sub_le _ _,h.1.2,rfl,rfl⟩
+
+/-- The upper endpoint of the rational net, the divisor budget and
+the bound on U are all part of the certified conclusion. -/
+def Certified (K t : ℕ) (xs : List ℕ) : Prop :=
+  let X := 2^(4*t)
+  let U := upper xs
+  let V := lower xs
+  X ≤ V ∧ V ≤ U ∧ U^20 ≤ 2^(7*K) ∧
+    U*V*2^t ∣ ((K-1)/2).factorial ∧
+    ∀ m : ℕ, 0 < m → (∀ p : ℕ, p.Prime → p ∣ m → p ≤ 2^t) →
+      Cover X V ((X+1)*U*2^t*m) (U*V*2^t*m)
+
+def dataCheck (K t : ℕ) (xs ys : List ℕ) : Bool :=
+  let X := 2^(4*t)
+  let U := upper xs
+  let V := lower xs
+  valid X xs && embed ((K-1)/2) ys &&
+    decide (X ≤ V ∧ V ≤ U ∧ U^20 ≤ 2^(7*K) ∧ X*(V*2) ≤ (X+1)*U ∧
+      volume ys % (U*V*2^t) = 0)
+
+theorem certify {K t : ℕ} {xs ys : List ℕ} (h : dataCheck K t xs ys = true) :
+    Certified K t xs := by
+  simp only [dataCheck, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨c,e⟩,a,b,d,w,r⟩ := h
+  refine ⟨a,b,d,(Nat.dvd_of_mod_eq_zero r).trans (embeds e),?_⟩
+  intro m hm smooth
+  exact ratio (Nat.pow_pos (by decide)) (chain c) w hm smooth
+

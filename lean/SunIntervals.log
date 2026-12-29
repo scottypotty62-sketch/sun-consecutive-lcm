@@ -1,0 +1,5 @@
+'SunRows.run_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.Run.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.Screen.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.Screen.subtract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.Screen.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

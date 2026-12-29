@@ -1,0 +1,1 @@
+PASS {'G_lengths': 512, 'band_lengths': 94, 'band_tuples': 16844, 'blocks': 17340, 'free_sites': 391883, 'maximizers': 266279, 'shift_pairs': 79800}

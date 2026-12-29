@@ -1,0 +1,2 @@
+'SunAdjust19.safe19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust19.branch' depends on axioms: [propext, Classical.choice, Quot.sound]

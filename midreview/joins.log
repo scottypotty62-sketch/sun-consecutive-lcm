@@ -1,0 +1,16 @@
+18 sites 18 kept 818 moved 4018 same-slope moves 0 total 4836 schedules 20
+19 sites 19 kept 1311 moved 5548 same-slope moves 274 total 6859 schedules 23
+20 sites 20 kept 1996 moved 5714 same-slope moves 392 total 7710 schedules 16
+21 sites 21 kept 1845 moved 4466 same-slope moves 268 total 6311 schedules 29
+22 sites 22 kept 670 moved 1312 same-slope moves 0 total 1982 schedules 22
+23 sites 23 kept 805 moved 1669 same-slope moves 0 total 2474 schedules 12
+24 sites 24 kept 412 moved 634 same-slope moves 0 total 1046 schedules 15
+25 sites 25 kept 253 moved 423 same-slope moves 0 total 676 schedules 11
+26 sites 26 kept 150 moved 166 same-slope moves 0 total 316 schedules 6
+27 sites 27 kept 140 moved 139 same-slope moves 0 total 279 schedules 5
+28 sites 28 kept 134 moved 84 same-slope moves 0 total 218 schedules 5
+29 sites 29 kept 127 moved 91 same-slope moves 0 total 218 schedules 5
+30 sites 30 kept 156 moved 94 same-slope moves 0 total 250 schedules 3
+31 sites 31 kept 181 moved 115 same-slope moves 0 total 296 schedules 4
+32 sites 32 kept 202 moved 94 same-slope moves 0 total 296 schedules 3
+Totals {'kept': 9200, 'moved': 24567, 'sites': 375, 'schedules': 179, 'same': 934}

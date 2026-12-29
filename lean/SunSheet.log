@@ -1,0 +1,2 @@
+'SunTail.check_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunTail.batch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]

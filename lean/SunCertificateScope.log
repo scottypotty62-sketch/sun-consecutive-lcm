@@ -1,0 +1,2 @@
+'SunCertificateScope.strict_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCertificateScope.rows' depends on axioms: [propext, Classical.choice, Quot.sound]

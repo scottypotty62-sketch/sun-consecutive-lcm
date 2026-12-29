@@ -1,0 +1,2 @@
+'SunStart.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.top_two' depends on axioms: [propext, Classical.choice, Quot.sound]

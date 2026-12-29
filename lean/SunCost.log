@@ -1,0 +1,3 @@
+'SunStart.sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.opposite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

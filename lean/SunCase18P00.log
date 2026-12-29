@@ -1,0 +1,1 @@
+'SunAdjust18.checked18_0' depends on axioms: [propext, Classical.choice, Quot.sound]

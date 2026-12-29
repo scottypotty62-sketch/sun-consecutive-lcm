@@ -1,0 +1,2 @@
+'SunLong.Scale.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.site' depends on axioms: [propext, Classical.choice, Quot.sound]

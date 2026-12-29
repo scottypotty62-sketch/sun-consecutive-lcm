@@ -1,0 +1,3 @@
+'SunAffine.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAffine.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAffine.roundPair' depends on axioms: [propext, Classical.choice, Quot.sound]

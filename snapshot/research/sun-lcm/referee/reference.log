@@ -1,0 +1,77 @@
+PASS minimum and counting estimates
+PASS dyadic 4096 pairs 54 bits(U) 1390
+PASS dyadic 8192 pairs 58 bits(U) 1607
+PASS dyadic 16384 pairs 62 bits(U) 1841
+PASS polynomial identity, pairwise disjoint lists and infinite estimates
+PASS uniform range constants
+k=23..32 G=40548366802944000 a,b=128..1660 (a,b,h)=72852759 initial misses=4738218 repaired tuples with D=74749094 largest move=5
+Virtual baselines and rounding, endpoint cases=26273872
+k=33..49 G=182547200669950556504064000000 a,b=256..2658 (a,b,h)=271397223 initial misses=477540 repaired tuples with D=13065184 largest move=2
+Virtual baselines and rounding, endpoint cases=238111556
+PASS all scalar four-site checks.
+k 23 plans 18 largest depth 7 rescaled cases 35740 out of 104328
+k 24 plans 23 largest depth 7 rescaled cases 19696 out of 93312
+k 25 plans 16 largest depth 7 rescaled cases 17572 out of 97200
+k 26 plans 8 largest depth 7 rescaled cases 1534 out of 13312
+k 27 plans 9 largest depth 8 rescaled cases 1288 out of 13824
+k 28 plans 8 largest depth 8 rescaled cases 1026 out of 14336
+k 29 plans 6 largest depth 9 rescaled cases 872 out of 14848
+k 30 plans 5 largest depth 9 rescaled cases 864 out of 30720
+k 31 plans 7 largest depth 8 rescaled cases 1358 out of 31744
+k 32 plans 3 largest depth 8 rescaled cases 1702 out of 65536
+PASS 23 through 32 inclusive
+independent integer 23 states x positions 104328 rescaled 35740 schedules 18 PASS
+independent integer 24 states x positions 93312 rescaled 19696 schedules 23 PASS
+independent integer 25 states x positions 97200 rescaled 17572 schedules 16 PASS
+independent integer 26 states x positions 13312 rescaled 1534 schedules 8 PASS
+independent integer 27 states x positions 13824 rescaled 1288 schedules 9 PASS
+independent integer 28 states x positions 14336 rescaled 1026 schedules 8 PASS
+independent integer 29 states x positions 14848 rescaled 872 schedules 6 PASS
+independent integer 30 states x positions 30720 rescaled 864 schedules 5 PASS
+independent integer 31 states x positions 31744 rescaled 1358 schedules 7 PASS
+independent integer 32 states x positions 65536 rescaled 1702 schedules 3 PASS
+k 33 denominators 10 longest plan 9 max terminal cap 64 allowed 300
+k 34 denominators 8 longest plan 9 max terminal cap 302 allowed 436
+k 35 denominators 8 longest plan 10 max terminal cap 152 allowed 282
+k 36 denominators 8 longest plan 10 max terminal cap 350 allowed 411
+k 37 denominators 7 longest plan 11 max terminal cap 181 allowed 400
+k 38 denominators 7 longest plan 11 max terminal cap 246 allowed 389
+k 39 denominators 7 longest plan 11 max terminal cap 298 allowed 378
+k 40 denominators 7 longest plan 12 max terminal cap 251 allowed 492
+k 41 denominators 9 longest plan 12 max terminal cap 392 allowed 480
+k 42 denominators 7 longest plan 11 max terminal cap 466 allowed 468
+k 43 denominators 7 longest plan 12 max terminal cap 353 allowed 457
+k 44 denominators 7 longest plan 11 max terminal cap 407 allowed 446
+k 45 denominators 7 longest plan 11 max terminal cap 425 allowed 436
+k 46 denominators 7 longest plan 12 max terminal cap 358 allowed 533
+k 47 denominators 8 longest plan 13 max terminal cap 366 allowed 521
+k 48 denominators 7 longest plan 12 max terminal cap 474 allowed 510
+k 49 denominators 7 longest plan 12 max terminal cap 435 allowed 500
+PASS 33 through 49 inclusive
+independent intermediate 33 smallest terminal slack 236 schedules 10 PASS
+independent intermediate 34 smallest terminal slack 134 schedules 8 PASS
+independent intermediate 35 smallest terminal slack 130 schedules 8 PASS
+independent intermediate 36 smallest terminal slack 61 schedules 8 PASS
+independent intermediate 37 smallest terminal slack 219 schedules 7 PASS
+independent intermediate 38 smallest terminal slack 143 schedules 7 PASS
+independent intermediate 39 smallest terminal slack 80 schedules 7 PASS
+independent intermediate 40 smallest terminal slack 241 schedules 7 PASS
+independent intermediate 41 smallest terminal slack 88 schedules 9 PASS
+independent intermediate 42 smallest terminal slack 2 schedules 7 PASS
+independent intermediate 43 smallest terminal slack 104 schedules 7 PASS
+independent intermediate 44 smallest terminal slack 39 schedules 7 PASS
+independent intermediate 45 smallest terminal slack 11 schedules 7 PASS
+independent intermediate 46 smallest terminal slack 175 schedules 7 PASS
+independent intermediate 47 smallest terminal slack 155 schedules 8 PASS
+independent intermediate 48 smallest terminal slack 36 schedules 7 PASS
+independent intermediate 49 smallest terminal slack 65 schedules 7 PASS
+PASS {'paths': 231, 'affine intervals': 77946, 'steps': 2046, 'unscaled': 397508, 'rescalings': 81652}
+Verified 105 entries including 72 exact cyclic tests.
+through 50 schedules 5 updates 63 longest 13 exhausting all pairs 3
+through 159 schedules 550 updates 15095 longest 44 exhausting all pairs 9
+through 511 schedules 2310 updates 153156 longest 110 exhausting all pairs 9
+through 1023 schedules 4870 updates 544037 longest 207 exhausting all pairs 9
+through 2047 schedules 9990 updates 2214247 longest 449 exhausting all pairs 9
+through 4095 schedules 20230 updates 9520076 longest 985 exhausting all pairs 9
+PASS, 104 of 105 nets used.
+PASS referee arithmetic cross-checks

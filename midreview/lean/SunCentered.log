@@ -1,0 +1,2 @@
+'SunMiddle.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunMiddle.initialOwners' depends on axioms: [propext, Classical.choice, Quot.sound]

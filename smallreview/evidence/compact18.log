@@ -1,0 +1,10 @@
+validated 1240 rows and selected 4900 of 61843 intervals in 1097 nonempty rows
+k 18 top 999999 merged runs 8519 strides 91 period 73766246400000 cpu 0.22607776899999993
+period 14515200000 remaining intervals 6075 remaining residues 3761819810 pending strides 84
+period 43545600000 remaining intervals 1972 remaining residues 389032929 pending strides 76
+period 304819200000 remaining intervals 206 remaining residues 134729503 pending strides 46
+period 3353011200000 remaining intervals 136 remaining residues 69718507 pending strides 26
+period 36883123200000 remaining intervals 4 remaining residues 15289669 pending strides 13
+period 73766246400000 remaining intervals 0 remaining residues 0 pending strides 8
+uncovered 0 examples [] cpu 2.2807395
+PASS 18 using selected intervals

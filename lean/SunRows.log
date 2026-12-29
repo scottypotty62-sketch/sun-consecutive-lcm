@@ -1,0 +1,2 @@
+'SunRows.asCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.span_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

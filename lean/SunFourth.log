@@ -1,0 +1,5 @@
+'SunFourth.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.ten_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

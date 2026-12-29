@@ -1,0 +1,17 @@
+Tue Dec 29 12:57:11 UTC 2026
+23 rows 104328 rescales 35740 prime checks 73899 scales {1: 68588, 2: 26354, 3: 1800, 4: 2255, 5: 407, 6: 330, 7: 1168, 8: 780, 11: 2, 16: 780, 32: 1376, 76: 152, 77: 76, 85: 38, 88: 38, 3762: 69, 3850: 23, 3872: 92} elapsed 5.73
+24 rows 93312 rescales 19696 prime checks 119904 scales {1: 73616, 2: 16276, 3: 1122, 4: 142, 5: 184, 6: 272, 7: 34, 9: 32, 11: 2, 14: 32, 15: 32, 16: 30, 22: 2, 24: 768, 57: 192, 63: 96, 65: 96, 759: 96, 770: 72, 784: 24, 2805: 72, 2926: 48, 3025: 72} elapsed 1.42
+25 rows 97200 rescales 17572 prime checks 108400 scales {1: 79628, 2: 14150, 3: 748, 4: 168, 5: 1528, 7: 2, 9: 368, 10: 32, 21: 88, 22: 88, 85: 100, 88: 100, 1045: 100, 1071: 25, 1078: 50, 1210: 25} elapsed 4.8
+26 rows 13312 rescales 1534 prime checks 94822 scales {1: 11778, 2: 876, 3: 178, 4: 50, 5: 12, 7: 6, 9: 204, 77: 208} elapsed 5.08
+27 rows 13824 rescales 1288 prime checks 101385 scales {1: 12536, 2: 818, 3: 146, 4: 46, 5: 14, 6: 40, 7: 8, 63: 189, 77: 27} elapsed 5.32
+28 rows 14336 rescales 1026 prime checks 111104 scales {1: 13310, 2: 658, 3: 98, 4: 84, 7: 2, 19: 96, 20: 72, 21: 16} elapsed 4.25
+29 rows 14848 rescales 872 prime checks 106749 scales {1: 13976, 2: 640, 3: 80, 4: 8, 9: 137, 11: 7} elapsed 3.88
+30 rows 30720 rescales 864 prime checks 157920 scales {1: 29856, 2: 810, 3: 38, 4: 12, 7: 4} elapsed 5.94
+31 rows 31744 rescales 1358 prime checks 163959 scales {1: 30386, 2: 1056, 3: 106, 4: 138, 5: 40, 6: 16, 7: 2} elapsed 6.45
+32 rows 65536 rescales 1702 prime checks 230176 scales {1: 63834, 2: 1612, 3: 90} elapsed 11.4
+Rows 479160 rescales 81652 prime-rule residue cases 1268318
+
+real	0m54.506s
+user	0m53.610s
+sys	0m0.711s
+Tue Dec 29 12:58:06 UTC 2026

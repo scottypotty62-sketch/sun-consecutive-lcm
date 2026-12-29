@@ -1,0 +1,4 @@
+'SunExact.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.conditional_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.from_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]

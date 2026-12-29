@@ -1,0 +1,2 @@
+'SunAdjust.init_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust.down' depends on axioms: [propext, Classical.choice, Quot.sound]

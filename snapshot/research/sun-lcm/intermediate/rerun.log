@@ -1,0 +1,20 @@
+Correction table 32 256 2658 2 47 4 PASS 477540 2
+Verified 54 divisor profiles
+k 33 denominators 10 longest plan 9 max terminal cap 64 allowed 300
+k 34 denominators 8 longest plan 9 max terminal cap 302 allowed 436
+k 35 denominators 8 longest plan 10 max terminal cap 152 allowed 282
+k 36 denominators 8 longest plan 10 max terminal cap 350 allowed 411
+k 37 denominators 7 longest plan 11 max terminal cap 181 allowed 400
+k 38 denominators 7 longest plan 11 max terminal cap 246 allowed 389
+k 39 denominators 7 longest plan 11 max terminal cap 298 allowed 378
+k 40 denominators 7 longest plan 12 max terminal cap 251 allowed 492
+k 41 denominators 9 longest plan 12 max terminal cap 392 allowed 480
+k 42 denominators 7 longest plan 11 max terminal cap 466 allowed 468
+k 43 denominators 7 longest plan 12 max terminal cap 353 allowed 457
+k 44 denominators 7 longest plan 11 max terminal cap 407 allowed 446
+k 45 denominators 7 longest plan 11 max terminal cap 425 allowed 436
+k 46 denominators 7 longest plan 12 max terminal cap 358 allowed 533
+k 47 denominators 8 longest plan 13 max terminal cap 366 allowed 521
+k 48 denominators 7 longest plan 12 max terminal cap 474 allowed 510
+k 49 denominators 7 longest plan 12 max terminal cap 435 allowed 500
+PASS 33 through 49 inclusive

@@ -1,0 +1,2 @@
+'SunDozen.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDozen.complete' depends on axioms: [propext, Classical.choice, Quot.sound]

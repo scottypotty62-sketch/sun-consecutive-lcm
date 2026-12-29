@@ -1,0 +1,20 @@
+Precision 26 pairs 29 exponent bound 378 starts at 297
+Precision 28 pairs 33 exponent bound 447 starts at 351
+Precision 32 pairs 37 exponent bound 571 starts at 417
+Precision 38 pairs 42 exponent bound 785 starts at 549
+Precision 42 pairs 45 exponent bound 933 starts at 659
+Precision 46 pairs 50 exponent bound 1138 starts at 739
+Band 301 337 outer 34 nested 50 20 excess positions 0
+Band 338 381 outer 35 nested 63 20 excess positions 1
+Band 382 439 outer 41 nested 70 25 excess positions 0
+Band 440 511 outer 52 nested 71 32 excess positions 7
+Band 512 618 outer 55 nested 99 32 excess positions 0
+Band 619 773 outer 75 nested 107 46 excess positions 0
+Band 774 1013 outer 93 nested 141 55 excess positions 0
+Band 1014 1023 outer 75 nested 143 55 excess positions 269
+Band 1024 1399 outer 120 nested 199 68 excess positions 0
+Band 1400 2003 outer 137 nested 329 68 excess positions 0
+Band 2004 2047 outer 94 nested 339 68 excess positions 664
+Band 2048 3007 outer 166 nested 558 68 excess positions 0
+Band 3008 4095 outer 175 nested 819 68 excess positions 287
+PASS 13 bands 3795 lengths 130 endpoint paths 42239 steps

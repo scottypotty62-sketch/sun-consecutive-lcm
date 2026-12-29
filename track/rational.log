@@ -1,0 +1,5 @@
+2026-12-29T15:11:09Z start SunRational
+sec=44.78 rss=2043016
+'SunAdjust.rationalBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust.boost_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T15:11:55Z PASS SunRational

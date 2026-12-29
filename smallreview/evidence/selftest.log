@@ -1,0 +1,7 @@
+Tue Dec 29 13:33:59 UTC 2026
+c16159623acf7f3047b9d35bd63a7bf9c5f9c15f7debd3150afc5123905172cf  selftest.cpp
+934328ef9bc9f32cf22a8b83b3ec3d141c2f3cc0f65a1db07a6bd86601fd0813  mixed.cpp
+980f8ae808fb89164b219963a8918fd671c4bdbbe164dba055312d769f3e0e91  poly.hpp
+PASS engine tests 1400 instances, 5 orders and multiple totals
+PASS block, column and cyclic tests 800 instances
+Tue Dec 29 13:35:07 UTC 2026

@@ -1,0 +1,2 @@
+'SunCriterion.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCriterion.layout' depends on axioms: [propext, Classical.choice, Quot.sound]

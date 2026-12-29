@@ -1,0 +1,2 @@
+'SunAt20.certified20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt20.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

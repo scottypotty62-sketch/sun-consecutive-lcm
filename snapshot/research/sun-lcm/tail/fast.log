@@ -1,0 +1,14 @@
+Cyclic divisor nets: 72 Ratio ladders: 33
+Checked through 50 longest schedule 13 minimum spare pairs 0
+Checked through 54 longest schedule 14 minimum spare pairs 0
+Checked through 62 longest schedule 15 minimum spare pairs 0
+Checked through 79 longest schedule 20 minimum spare pairs 0
+Checked through 99 longest schedule 25 minimum spare pairs 0
+Checked through 127 longest schedule 35 minimum spare pairs 0
+Checked through 159 longest schedule 44 minimum spare pairs 0
+Checked through 255 longest schedule 66 minimum spare pairs 0
+Checked through 511 longest schedule 110 minimum spare pairs 0
+Checked through 1023 longest schedule 207 minimum spare pairs 0
+Checked through 2047 longest schedule 449 minimum spare pairs 0
+Checked through 4095 longest schedule 985 minimum spare pairs 0
+PASS 50 through 4095 inclusive. 105 nets used.

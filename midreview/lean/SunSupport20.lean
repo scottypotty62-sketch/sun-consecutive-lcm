@@ -1,0 +1,16 @@
+import SunFields
+import SunFields20
+
+/-! Shared divisor profile for the length 20 schedules. -/
+
+namespace SunProfile
+set_option maxRecDepth 16000
+set_option maxHeartbeats 16000000
+
+def p20 : Grid := ⟨965437304832000,41,0,1,41,0x3b00003b00004c00004c00006900009700009d0000ae0000b50000b50000df0000df0000df00010000010000015d0001440001140001000000fe0000df0000df0000d90000b50000950000a900009d00008700006900004c00004100003900002d00001f00001300000b000005000002000000000000000000000000⟩
+
+theorem field20 : Field 20 p20 :=
+  shared cert20 (by decide +kernel)
+
+#print axioms field20
+end SunProfile

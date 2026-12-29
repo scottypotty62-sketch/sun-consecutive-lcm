@@ -1,0 +1,20 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+total pairs=4373904676, remaining=0, peak RSS (KiB)=59168
+Compulsory powers [256, 81, 25, 7]
+Minimum 375 and prefix endpoint 187669
+Physical start representatives checked for prime conditions 2520
+Classes checked 453600 and direct LCM checks 453600
+Starts used 32 [1, 2, 5, 6, 7, 8, 9, 10, 13, 14, 17, 21, 22, 25, 26, 29, 31, 32, 33, 34, 37, 38, 41, 42, 43, 44, 46, 49, 50, 54, 55, 56]
+Maximum moment 65871 tail starts 68040
+Certificate valid for k = 10
+total pairs=1902400297, remaining=0, peak RSS (KiB)=85080
+Compulsory powers [256, 81, 25, 7, 11]
+Minimum 386 and prefix endpoint 397491
+Physical start representatives checked for prime conditions 27720
+Classes checked 1944000 and direct LCM checks 1944000
+Starts used 14 [1, 7, 13, 17, 19, 25, 31, 33, 37, 43, 49, 54, 55, 56]
+Maximum moment 318801 tail starts 324000
+Certificate valid for k = 11
+85770dcbbff3b30959d2dcbbf5b5a4839ca8c17beac9876c63649241d611665d  k10.tsv
+58b3a46793a0bd4e091a632434204934b51875ee085d3ba35bac351a84ef1485  k11.tsv

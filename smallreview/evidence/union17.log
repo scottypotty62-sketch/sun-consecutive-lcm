@@ -1,0 +1,8 @@
+k 17 top 999999 merged runs 688352 strides 91 period 8230118400000 cpu 9.386704262
+period 10886400000 remaining intervals 88993 remaining residues 2107433584 pending strides 85
+period 32659200000 remaining intervals 26025 remaining residues 451039102 pending strides 78
+period 228614400000 remaining intervals 3204 remaining residues 90204147 pending strides 43
+period 2057529600000 remaining intervals 590 remaining residues 20179889 pending strides 10
+period 8230118400000 remaining intervals 0 remaining residues 0 pending strides 0
+uncovered 0 examples [] cpu 49.200465277999996
+PASS 17 using up to 999999 runs per row

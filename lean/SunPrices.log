@@ -1,0 +1,2 @@
+'SunAdjust.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

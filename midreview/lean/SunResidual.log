@@ -1,0 +1,2 @@
+'SunMiddle.closeOfNearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunMiddle.initialResidual' depends on axioms: [propext, Classical.choice, Quot.sound]

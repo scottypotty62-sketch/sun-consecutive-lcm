@@ -1,0 +1,15 @@
+prime proportion through 16384 peak 565/4099 4099
+placement, cap, rounding, contraction bases checked at 4096
+dyadic 4096 pairs 54 U bits 1390 V bits 1388
+dyadic 8192 pairs 58 U bits 1607 V bits 1606
+dyadic 16384 pairs 62 U bits 1841 V bits 1840
+PTE polynomial difference [0, 0, 0, 0, 1210809600]
+q endpoint checks [(19, 76), (34, 277), (35, 302), (43, 604), (44, 659), (64, 3724)]
+sample exponent 15 U bits 7009 D 15966 q 3724
+sample exponent 16 U bits 7788 D 19052 q 5267
+sample exponent 17 U bits 8599 D 23414 q 7448
+sample exponent 23 U bits 14138 D 127678 q 59580
+sample exponent 30 U bits 22057 D 1356640 q 674061
+sample exponent 40 U bits 36089 D 43148406 q 21569944
+sample exponent 63 U bits 80506 D 124946465784 q 62473228633
+sample exponent 100 U bits 187481 D 46321100242237544 q 23160550121114513

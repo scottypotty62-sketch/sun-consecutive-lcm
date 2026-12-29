@@ -1,0 +1,3 @@
+'SunDigits.window' depends on axioms: [propext, Quot.sound]
+'SunDigits.interval' depends on axioms: [propext, Quot.sound]
+'SunDigits.correction' depends on axioms: [propext, Quot.sound]

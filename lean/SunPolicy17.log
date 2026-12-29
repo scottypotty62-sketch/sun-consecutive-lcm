@@ -1,0 +1,2 @@
+'SunAdjust17.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAdjust17.use_site' depends on axioms: [propext, Classical.choice, Quot.sound]

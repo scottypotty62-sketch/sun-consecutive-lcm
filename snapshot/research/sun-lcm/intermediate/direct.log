@@ -1,0 +1,2 @@
+PASS. For every a,b in [256,2658] and D=2..47, each required h has a direct solution with |j| <= 2.
+477540 initial misses, 7692401 windows used for adjustments.

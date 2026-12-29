@@ -1,0 +1,3 @@
+'SunTower.all_bounds' depends on axioms: [propext, Quot.sound]
+'SunTower.size' depends on axioms: [propext, Quot.sound]
+'SunTower.spaced' depends on axioms: [propext, Quot.sound]

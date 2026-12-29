@@ -1,0 +1,3 @@
+'SunBands.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunBands.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunBands.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

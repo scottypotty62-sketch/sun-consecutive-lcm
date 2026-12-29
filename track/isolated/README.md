@@ -1,0 +1,5 @@
+# Integrated checks of sealed snapshots
+
+Each receipt identifies the archive by digest. We extracted it into a temporary directory, verified every manifest entry, derived the combined module's dependency list with closure.py and matched the corresponding project source digests in our local build. The imported compiled objects for those sources were linked into an empty directory. We copied the combined Lean source directly from the sealed archive into that directory and rebuilt it with the pinned external library environment. We then replayed that module with leanchecker. This tests that the top-level proof compiles using only the identified project modules and the required libraries. The imported objects were reused. This is not a clean compilation of every source or a replay of every imported declaration.
+
+The CP10 test included all 1,743 entries for SunResolution. For the length-16 worker inputs that were discarded after compilation, we generated the matching sources again and compared them both with the archive registry and the uncached independent digest set. The process linked the retained compiled objects only after the sources matched.

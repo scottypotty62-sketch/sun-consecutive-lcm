@@ -1,0 +1,3 @@
+'SunAt21.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt21.certified21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunAt21.realize' depends on axioms: [propext, Classical.choice, Quot.sound]

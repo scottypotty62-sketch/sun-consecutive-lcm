@@ -1,0 +1,3 @@
+'SunRange.exact_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRange.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRange.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]

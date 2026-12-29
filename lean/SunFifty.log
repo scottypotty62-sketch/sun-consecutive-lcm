@@ -1,0 +1,3 @@
+'SunFifty.exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFifty.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFifty.answered' depends on axioms: [propext, Classical.choice, Quot.sound]

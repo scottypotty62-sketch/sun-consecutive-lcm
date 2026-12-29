@@ -1,0 +1,2 @@
+'Sun17Criterion.chooseWeakBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sun17Criterion.weakLayout' depends on axioms: [propext, Classical.choice, Quot.sound]

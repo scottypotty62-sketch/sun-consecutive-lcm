@@ -1,0 +1,3 @@
+'SunFour.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFour.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFour.baselineBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

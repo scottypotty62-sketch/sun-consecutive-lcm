@@ -1,0 +1,8 @@
+2026-12-29T14:59:55Z start SunFourth
+sec=40.34 rss=2137400
+'SunFourth.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourth.ten_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T15:00:37Z PASS SunFourth

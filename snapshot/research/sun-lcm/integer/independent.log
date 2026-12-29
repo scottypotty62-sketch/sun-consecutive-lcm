@@ -1,0 +1,13 @@
+Correction table 23 128 1660 2 30 6 PASS 4738218 5
+Verified 94 divisor profiles
+k 23 plans 18 largest depth 7 rescaled cases 35740 out of 104328
+k 24 plans 23 largest depth 7 rescaled cases 19696 out of 93312
+k 25 plans 16 largest depth 7 rescaled cases 17572 out of 97200
+k 26 plans 8 largest depth 7 rescaled cases 1534 out of 13312
+k 27 plans 9 largest depth 8 rescaled cases 1288 out of 13824
+k 28 plans 8 largest depth 8 rescaled cases 1026 out of 14336
+k 29 plans 6 largest depth 9 rescaled cases 872 out of 14848
+k 30 plans 5 largest depth 9 rescaled cases 864 out of 30720
+k 31 plans 7 largest depth 8 rescaled cases 1358 out of 31744
+k 32 plans 3 largest depth 8 rescaled cases 1702 out of 65536
+PASS 23 through 32 inclusive

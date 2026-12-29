@@ -1,0 +1,8 @@
+verified minima and initial intervals for k=3..22 [6, 13, 18, 33, 40, 153, 226, 375, 386, 1317, 1330, 2397, 2984, 33705, 33722, 72323, 72342, 269451, 282868, 545123]
+PASS 3 N 6 period 1440 tail 20 cpu 0.29
+PASS 4 N 13 period 864 tail 54 cpu 0.291
+PASS 5 N 18 period 2880 tail 96 cpu 0.298
+PASS 6 N 33 period 3600 tail 300 cpu 0.39
+PASS 7 N 40 period 7200 tail 720 cpu 0.626
+PASS 8 N 153 period 86400 tail 5040 cpu 3.695
+PASS 9 N 226 period 94500 tail 12600 cpu 5.037

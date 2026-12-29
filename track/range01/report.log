@@ -1,0 +1,158 @@
+2026-12-29T13:33:59Z checking LongCore
+sec=25.59 rss=1692912
+'SunLong.Scale.exhaust' depends on axioms: [propext, Quot.sound]
+'SunLong.Scale.time_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:34:25Z checking LongFactor
+sec=17.55 rss=1879788
+'SunLong.Scale.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.mass_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:34:43Z checking DivisorNets
+sec=15.12 rss=1668600
+'SunNets.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunNets.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunNets.reciprocal' depends on axioms: [propext, Quot.sound]
+2026-12-29T13:34:58Z checking UnboundedNets
+sec=13.64 rss=1683276
+'SunLadder.gap' depends on axioms: [propext, Quot.sound]
+'SunLadder.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:35:12Z checking TowerBands
+sec=11.81 rss=1695052
+'SunTower.all_bounds' depends on axioms: [propext, Quot.sound]
+'SunTower.size' depends on axioms: [propext, Quot.sound]
+'SunTower.spaced' depends on axioms: [propext, Quot.sound]
+2026-12-29T13:35:24Z checking TowerPrefix
+sec=9.63 rss=1678636
+'SunTower.start_packed' depends on axioms: [propext]
+2026-12-29T13:35:34Z checking TowerPack
+sec=9.29 rss=1675020
+'SunTower.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:35:43Z checking TowerBounds
+sec=9.08 rss=1675028
+'SunTower.cost_bound' depends on axioms: [propext, Quot.sound]
+'SunTower.exponent_bound' depends on axioms: [propext, Quot.sound]
+2026-12-29T13:35:53Z checking DyadicNets
+sec=17.88 rss=1707132
+'SunDyadic.block4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDyadic.block8192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDyadic.block16384' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:36:11Z checking SunTower
+sec=10.02 rss=1664816
+'SunTower.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:36:22Z checking LongSlope
+sec=10.36 rss=1879756
+'SunLong.Scale.start_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.star_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:36:32Z checking SunQuestion
+sec=10.57 rss=1673348
+2026-12-29T13:36:43Z checking SunReduction
+sec=58.17 rss=2274208
+'OMA.R_mo_507228_c2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:37:42Z checking SunDescent
+sec=23.83 rss=1856740
+'SunDescent.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDescent.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDescent.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:38:06Z checking SunDigits
+sec=13.91 rss=1678820
+'SunDigits.window' depends on axioms: [propext, Quot.sound]
+'SunDigits.interval' depends on axioms: [propext, Quot.sound]
+'SunDigits.correction' depends on axioms: [propext, Quot.sound]
+2026-12-29T13:38:20Z checking SunSchedule
+sec=17.48 rss=1845352
+'SunSchedule.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunSchedule.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:38:38Z checking SunTotals
+sec=16.49 rss=1833764
+'SunTotals.reserved' depends on axioms: [propext]
+'SunTotals.assemble' depends on axioms: [propext, Quot.sound]
+'SunTotals.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:38:55Z checking SunLayout
+sec=4.43 rss=1862636
+'SunLayout.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLayout.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:00Z checking SunBlock
+sec=17.23 rss=1909496
+'SunBlock.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunBlock.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:17Z checking SunBase
+sec=2.48 rss=1941232
+'SunExact.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.by_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:20Z checking SunRows
+sec=7.63 rss=1920644
+'SunRows.asCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.span_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:28Z checking SunIndependent
+sec=5.71 rss=1953116
+'SunExact.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunExact.from_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:34Z checking SunDefects
+sec=6.55 rss=1944440
+'SunDefects.cap_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDefects.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunDefects.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:40Z checking LongSites
+sec=10.27 rss=1955260
+'SunLong.Scale.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.Scale.site' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:39:51Z checking LongAdjacent
+sec=17.79 rss=1963164
+'SunLong.Scale.has_reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:40:09Z checking LongEdges
+sec=15.69 rss=1953320
+'SunLong.Scale.has_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:40:25Z checking LongGeometry
+sec=18.72 rss=1963376
+'SunLong.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:40:43Z checking LongPlan
+sec=11.13 rss=1958824
+'SunLong.Scale.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:40:55Z checking LongLayout
+sec=14.53 rss=1953096
+'SunLong.Scale.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.layout_cost' depends on axioms: [propext, Quot.sound]
+2026-12-29T13:41:10Z checking SunInitial
+sec=11.33 rss=1835492
+'SunInitial.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:41:22Z checking PrimeBound
+sec=42.73 rss=2631128
+'SunPrimeBound.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:42:05Z checking SunOwners
+sec=14.24 rss=2060160
+'SunStart.pay_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.pay_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.owner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:42:19Z checking SunStartAPI
+sec=11.52 rss=1893968
+2026-12-29T13:42:31Z checking SunCircle
+sec=5.44 rss=1919588
+'SunStart.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:42:37Z checking SunPosition
+sec=7.36 rss=1960788
+'SunStart.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:42:44Z checking SunCost
+sec=15.07 rss=2065336
+'SunStart.sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.opposite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunStart.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:43:00Z checking SunSelection
+sec=13.81 rss=2058168
+'SunStart.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:43:14Z checking SunFill
+sec=10.06 rss=1907112
+'SunFill.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:43:24Z checking SunLong
+sec=13.17 rss=2070048
+'SunLong.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLong.exact_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:43:37Z checking SunRange
+sec=7.14 rss=2064220
+'SunRange.exact_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRange.answered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRange.from_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T13:43:45Z all checked

@@ -1,0 +1,9 @@
+PASS 14 rows [1, 23, 87, 171, 172] intervals 1283 actual LCM tests 60 cumulative CPU 2.83
+PASS 15 rows [1, 261, 365, 519, 521] intervals 1111 actual LCM tests 60 cumulative CPU 4.51
+PASS 16 rows [1, 702, 871, 1399, 1402] intervals 461 actual LCM tests 60 cumulative CPU 5.6
+PASS 17 rows [1, 37, 1413, 2821, 2825] intervals 760 actual LCM tests 60 cumulative CPU 6.93
+PASS 18 rows [1, 552, 621, 1230, 1240] intervals 405 actual LCM tests 60 cumulative CPU 9.04
+PASS 19 rows [1, 1891, 3092, 3470, 3781] intervals 2169 actual LCM tests 60 cumulative CPU 14.61
+PASS 20 rows [1, 8893, 11301, 17559, 17784] intervals 508 actual LCM tests 60 cumulative CPU 31.83
+PASS 21 rows [1, 18203, 30264, 60254, 60353, 60523, 60526] intervals 61 actual LCM tests 156 cumulative CPU 34.99
+PASS 22 rows [1, 499, 4263, 8294, 8306, 8522, 8525] intervals 66 actual LCM tests 180 cumulative CPU 37.33

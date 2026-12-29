@@ -1,0 +1,8 @@
+'SunProfile.arch37_0_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_1_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_2_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_3_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_4_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_5_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_6_0' depends on axioms: [propext, Quot.sound]
+'SunProfile.arch37_7_0' depends on axioms: [propext, Quot.sound]

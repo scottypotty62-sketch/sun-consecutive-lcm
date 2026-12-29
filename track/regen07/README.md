@@ -1,0 +1,9 @@
+# Regeneration from the sealed seventh checkpoint
+
+The input archive Sun_LCM_CP07_2026-12-29.zip had SHA-256 f41a81a8de8f0e36dc9a5b2d781d5924e2adade4c665758ee4a8834c0fe841dc. We extracted it to a temporary directory, checked the manifest and ran python3 -B regenerate15.py --crosscheck from largereview/sieve15. All 126 packet sources were generated from scratch, including the 40 with recorded compiler hashes at CP07. The accompanying list records all generated hashes. Run sha256sum -c on that list from inside the directory containing the generated sources. This is a source regeneration test. Consult verified.tsv for the separate Lean checks.
+
+The same clean extraction was used for length 16. With SIEVE16_ROWS unset, bash regenerate.sh in smallreview/k16 generated all 77 modules without a cached row selection. We recorded the input hashes of 237,250,506 bytes of generated Lean source. The log abbreviates the temporary directory in the final line. The independent generation used 914.62 seconds for length 15 and 1,390.51 seconds for length 16 on this shared host. All 126 length-15 digests subsequently matched the complete compiler registry. These timings exclude compilation.
+
+After compilation finished, all 77 length-16 source hashes matched the complete registry. The compiler workers ordinarily discard most of these large generated text files after compilation. We rematerialized the files using the row cache and compared them to the full no-cache digests before testing the aggregate theorem.
+
+The later test in complete-registry-test.log used the sealed CP10 input with both complete registries. It ran the generation helper in track/resume.py with no custom row cache, then invoked it a second time to recheck every digest. All 203 packet sources passed both checks. This repeat took 518.84 seconds for length 15 and 1,346.43 seconds for length 16 before the small revalidation pass. The working path in the log is abbreviated.

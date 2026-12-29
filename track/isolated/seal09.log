@@ -1,0 +1,9 @@
+archive Sun_LCM_CP09_2026-12-29.zip 8b18f60578a3cf5207ee8ec3540c28c3509a39e3afe6888ad5043ab2818c856f
+target SunRemaining16 modules 1638 generated 126
+matched all imported project sources to the manifest and registries
+'SunRemaining16.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRemaining16.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying SunRemaining16
+
+PASS isolated root recompile and replay using existing compiled imports

@@ -1,0 +1,3 @@
+'SunRows.Screen.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunRows.certified_from' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SunLocal.Plane.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLocal.blocksOfRects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunLocal.Plane.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
